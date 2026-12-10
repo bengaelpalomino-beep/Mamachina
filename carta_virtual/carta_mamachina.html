@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mamá China - Parrillas &amp; Broaster | Carta Menú</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Oswald (condensada estilo CARTA) y Pacifico (cursiva estilo Menú) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Oswald:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+  <!-- QRCode.js desde CDN fiable para generar los 13 códigos QR -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-carta {
+      font-family: 'Oswald', sans-serif;
+    }
+
+    .font-menu-script {
+      font-family: 'Pacifico', cursive;
+    }
+
+    /* Fondo principal marrón madera/chocolate cálido (#5A2E14) con textura sutil */
+    .bg-wood-chocolate {
+      background-color: #5A2E14;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(244, 100, 20, 0.22) 0%, transparent 55%),
+        repeating-linear-gradient(
+          180deg,
+          rgba(42, 18, 5, 0.28) 0px,
+          rgba(42, 18, 5, 0.28) 2px,
+          transparent 2px,
+          transparent 26px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 1px,
+          transparent 1px,
+          transparent 48px
+        );
+    }
+
+    /* Borde rasgado de papel blanco estilo plantilla Canva (Plato impar: foto izquierda, rasgado derecha) */
+    .torn-paper-right {
+      clip-path: polygon(
+        0% 3%, 18% 0%, 42% 2%, 68% 0%, 96% 2%,
+        100% 10%, 97% 20%, 100% 31%, 96% 43%, 100% 55%, 97% 68%, 100% 80%, 96% 91%, 99% 98%,
+        75% 100%, 48% 98%, 22% 100%, 0% 97%
+      );
+    }
+
+    /* Borde rasgado de papel blanco (Plato par: foto derecha, rasgado izquierda) */
+    .torn-paper-left {
+      clip-path: polygon(
+        2% 2%, 30% 0%, 58% 2%, 82% 0%, 100% 3%,
+        100% 97%, 78% 100%, 52% 98%, 25% 100%,
+        1% 98%, 4% 89%, 0% 78%, 3% 66%, 0% 54%, 4% 41%, 0% 29%, 3% 18%, 0% 9%
+      );
+    }
+
+    /* Ocultar scrollbar en pestañas horizontales */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Centrado de QR generado */
+    .qr-box img, .qr-box canvas {
+      margin: 0 auto;
+      display: block;
+      max-width: 100%;
+      height: auto !important;
+    }
+
+    /* Impresión limpia de las 13 tarjetas QR */
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #view-admin {
+        display: block !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      #admin-tab-qrs {
+        display: block !important;
+      }
+      #qr-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 14px !important;
+      }
+      .qr-print-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+        border: 3px solid #F46414 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-wood-chocolate text-neutral-900 min-h-screen flex flex-col">
+
+  <!-- ===================================================================
+       1. VISTA CLIENTE: CARTA DIGITAL SOLO LECTURA (ESTILO PLANTILLA CANVA)
+  =================================================================== -->
+  <div id="view-cliente" class="flex-1 flex flex-col relative overflow-x-hidden no-print">
+
+    <!-- Hojas frescas decorativas en las esquinas (SVG inline) -->
+    <svg aria-hidden="true" viewBox="0 0 120 120" class="pointer-events-none fixed top-0 right-0 w-24 h-24 sm:w-32 sm:h-32 z-0 opacity-90">
+      <path d="M120 0 C85 8, 68 35, 76 62 C98 55, 114 32, 120 0 Z" fill="#3F7D20"/>
+      <path d="M120 0 C96 18, 86 38, 80 56" stroke="#72B01D" stroke-width="2.5" fill="none"/>
+      <path d="M120 36 C96 42, 84 62, 92 84 C108 76, 117 58, 120 36 Z" fill="#55A630"/>
+    </svg>
+    <svg aria-hidden="true" viewBox="0 0 120 120" class="pointer-events-none fixed bottom-0 left-0 w-28 h-28 sm:w-36 sm:h-36 z-0 opacity-90">
+      <path d="M0 120 C35 112, 52 85, 44 58 C22 65, 6 88, 0 120 Z" fill="#3F7D20"/>
+      <path d="M0 120 C24 102, 34 82, 40 64" stroke="#72B01D" stroke-width="2.5" fill="none"/>
+      <path d="M0 84 C24 78, 36 58, 28 36 C12 44, 3 62, 0 84 Z" fill="#55A630"/>
+    </svg>
+
+    <!-- CABECERA SUPERIOR EN 2 COLUMNAS (Estilo Canva) -->
+    <header class="relative z-10 max-w-2xl w-full mx-auto px-3 pt-0 pb-3">
+      <div class="grid grid-cols-12 items-center gap-2">
+        <!-- Izquierda: Tarjeta naranja vibrante (#F46414) redondeada abajo (Acceso oculto Admin: 5 toques) -->
+        <div class="col-span-6 sm:col-span-5">
+          <div id="brand-logo-trigger" onclick="handleLogoTap()"
+            class="bg-[#F46414] text-white rounded-b-3xl px-3.5 pt-4 pb-4 shadow-xl border-b-4 border-x-2 border-orange-300/30 text-center cursor-pointer select-none active:scale-[0.99] transition">
+            <!-- Icono SVG blanco de olla / parrilla -->
+            <svg viewBox="0 0 64 48" class="w-11 h-9 mx-auto mb-1.5 drop-shadow-xs" fill="none">
+              <path d="M24 9 H40" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M16 15 H48" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+              <path d="M10 21 H16 M48 21 H54" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M16 20 H48 V34 C48 39 44 43 39 43 H25 C20 43 16 39 16 34 V20 Z" fill="#FFFFFF"/>
+              <path d="M24 26 V36 M32 26 V36 M40 26 V36" stroke="#F46414" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <h1 class="font-carta text-2xl sm:text-3xl font-bold tracking-wide leading-none uppercase">
+              MAMÁ CHINA
+            </h1>
+            <p class="text-[10px] sm:text-xs font-extrabold tracking-wider uppercase text-orange-100 mt-1">
+              Parrillas &amp; Broaster
+            </p>
+          </div>
+        </div>
+
+        <!-- Derecha: Título grande condensado "CARTA" + cursiva superpuesta "Menú" -->
+        <div class="col-span-6 sm:col-span-7 text-center pt-3 pr-2 relative select-none">
+          <span class="block font-carta text-5xl sm:text-6xl font-bold text-white tracking-wider leading-none drop-shadow-[0_3px_0_rgba(59,28,10,0.95)]">
+            CARTA
+          </span>
+          <span class="block font-menu-script text-3xl sm:text-4xl text-white -mt-3 sm:-mt-4 ml-8 sm:ml-12 -rotate-6 drop-shadow-[0_3px_6px_rgba(0,0,0,0.65)]">
+            Menú
+          </span>
+        </div>
+      </div>
+
+      <!-- Pastilla discreta de Mesa (solo aparece si entra con ?mesa=1..13) -->
+      <div id="mesa-banner" class="hidden mt-3">
+        <div class="bg-[#3B1C0A]/95 text-white border border-[#F46414] rounded-full px-3.5 py-1.5 shadow-md flex items-center justify-center gap-2 text-xs font-bold text-center">
+          <span>📍</span>
+          <p id="mesa-banner-text"></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARRA DE BÚSQUEDA RÁPIDA Y PÍLDORAS DE CATEGORÍAS (STICKY) -->
+    <div class="sticky top-0 z-30 bg-[#3B1C0A]/95 backdrop-blur-xs border-y border-orange-900/50 shadow-lg">
+      <div class="max-w-2xl mx-auto px-3 pt-2.5 pb-2 space-y-2">
+        <!-- Buscador rápido -->
+        <div class="relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-amber-800 text-sm">🔍</span>
+          <input
+            type="search"
+            id="menu-search"
+            oninput="handleSearch(this.value)"
+            placeholder="Buscar plato, salchipapa, bebida..."
+            class="w-full bg-white text-[#4A2511] placeholder-amber-900/45 text-sm font-bold rounded-full pl-9 pr-8 py-2 shadow-inner focus:outline-none focus:ring-2 focus:ring-[#F46414]"
+          />
+          <button
+            id="btn-clear-search"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-amber-900 hover:text-[#F46414] font-black text-sm"
+            aria-label="Limpiar búsqueda"
+          >✕</button>
+        </div>
+
+        <!-- Píldoras deslizables en naranja (#F46414) y marrón oscuro (#3B1C0A) -->
+        <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTADO DE PLATOS (TARJETAS DE PAPEL RASGADO ALTERNADAS) -->
+    <main class="relative z-10 flex-1 max-w-2xl w-full mx-auto px-3 pt-4 pb-10">
+      <!-- Encabezado de categoría activa -->
+      <div class="flex items-center justify-between gap-2 mb-4 px-1">
+        <div>
+          <h2 id="current-category-title" class="font-carta text-2xl sm:text-3xl text-white uppercase tracking-wide drop-shadow">
+            TODOS
+          </h2>
+          <p id="current-category-note" class="text-xs font-bold text-orange-200 hidden mt-0.5"></p>
+        </div>
+        <span id="current-category-count" class="text-xs font-extrabold text-white bg-[#3B1C0A] border border-orange-500/40 px-3 py-1 rounded-full">
+          0 platos
+        </span>
+      </div>
+
+      <!-- Contenedor vertical de tarjetas de papel rasgado -->
+      <div id="menu-list" class="space-y-5">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <!-- Estado vacío de búsqueda -->
+      <div id="menu-empty" class="hidden bg-white rounded-3xl p-8 text-center shadow-lg border-2 border-[#F46414]">
+        <p class="text-3xl mb-2">🍽️</p>
+        <p class="font-black text-[#4A2511] text-base">No encontramos ese plato</p>
+        <p class="text-xs text-[#4A2511]/75 mt-1">Prueba buscando otra palabra o explora las categorías arriba.</p>
+        <button onclick="clearSearch()" class="mt-4 bg-[#F46414] text-white text-xs font-black px-5 py-2.5 rounded-full shadow">
+          Ver toda la carta
+        </button>
+      </div>
+    </main>
+
+    <!-- PIE DE PÁGINA CON PASTILLA NARANJA CENTRADA -->
+    <footer class="relative z-10 pb-8 pt-2 px-3 text-center">
+      <div class="inline-flex items-center gap-2 bg-[#F46414] text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg border border-orange-300/40">
+        <span class="w-5 h-5 rounded-full bg-white text-[#F46414] flex items-center justify-center text-xs font-black">♥</span>
+        <span>@mamachina.parrillas • Precios en Soles (S/)</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================
+       2. VISTA ADMIN OCULTA (?admin=1 o 5 toques al logo "MAMÁ CHINA", PIN 1234)
+  =================================================================== -->
+  <div id="view-admin" class="hidden flex-1 bg-neutral-100 min-h-screen pb-12">
+
+    <header class="bg-[#3B1C0A] text-white px-4 py-3 shadow-md sticky top-0 z-40 no-print">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-[#F46414] text-white font-black text-xs px-2.5 py-1 rounded-lg">ADMIN</span>
+          <h2 class="font-black text-base sm:text-lg tracking-tight">Mamá China · Control QR</h2>
+        </div>
+        <button onclick="exitAdmin()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+          ← Volver a la Carta
+        </button>
+      </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-4">
+      <!-- Pestañas del Panel Admin -->
+      <div class="flex gap-2 mb-5 bg-white p-1.5 rounded-2xl shadow-xs border border-neutral-200 no-print">
+        <button id="tab-btn-stats" onclick="switchAdminTab('stats')"
+          class="flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition">
+          📊 Contador Real por Mesa
+        </button>
+        <button id="tab-btn-qrs" onclick="switchAdminTab('qrs')"
+          class="flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition">
+          📱 Generador de 13 Códigos QR
+        </button>
+      </div>
+
+      <!-- ===============================================================
+           PANEL 1: CONTADOR REAL POR MESA (MESA 1 A MESA 13) + CSV
+      =============================================================== -->
+      <section id="admin-tab-stats" class="no-print space-y-4">
+        <div id="db-status-banner" class="rounded-2xl p-3.5 border flex items-center justify-between gap-2">
+          <!-- Renderizado por JS -->
+        </div>
+
+        <!-- KPI Total General + Acciones -->
+        <div class="bg-white rounded-2xl p-5 shadow-xs border border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold text-neutral-500 uppercase tracking-wide">Total General de Escaneos</p>
+            <p id="kpi-total" class="text-4xl font-black text-[#F46414] mt-1">0</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="loadAndRenderStats()"
+              class="bg-[#3B1C0A] hover:bg-[#5A2E14] text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+              ↻ Actualizar
+            </button>
+            <button onclick="exportStatsCSV()"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+              ⬇ Exportar CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabla exacta de las 13 mesas con barra visual -->
+        <div class="bg-white rounded-2xl shadow-xs border border-neutral-200 overflow-hidden">
+          <div class="px-4 py-3.5 border-b border-neutral-200">
+            <h3 class="font-black text-base text-neutral-900">Escaneos por Mesa (Mesa 1 a Mesa 13)</h3>
+            <p class="text-xs text-neutral-500">Cantidad real de personas que ingresaron desde el QR de cada mesa</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-neutral-50 border-b border-neutral-200 text-xs uppercase text-neutral-500">
+                  <th class="py-3 px-4 font-extrabold w-28">Mesa</th>
+                  <th class="py-3 px-4 font-extrabold">Actividad</th>
+                  <th class="py-3 px-4 font-extrabold text-right w-24">Escaneos</th>
+                </tr>
+              </thead>
+              <tbody id="mesa-table-tbody" class="divide-y divide-neutral-100 text-sm">
+                <!-- Renderizado por JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PANEL 2: GENERADOR DE LOS 13 CÓDIGOS QR
+      =============================================================== -->
+      <section id="admin-tab-qrs" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-neutral-200 no-print">
+          <h3 class="font-black text-base text-neutral-900 mb-1">URL Base de GitHub Pages</h3>
+          <p class="text-xs text-neutral-500 mb-3">
+            Cada código QR agregará automáticamente <code class="bg-neutral-100 px-1.5 py-0.5 rounded">?mesa=1</code> hasta <code class="bg-neutral-100 px-1.5 py-0.5 rounded">?mesa=13</code>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-2 mb-4">
+            <input
+              type="url"
+              id="base-url-input"
+              placeholder="https://tu-usuario.github.io/carta-mama-china/"
+              class="flex-1 border border-neutral-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#F46414]"
+            />
+            <button onclick="generateAllQRs()"
+              class="bg-[#3B1C0A] hover:bg-[#5A2E14] text-white font-extrabold text-sm px-5 py-2.5 rounded-xl transition">
+              Generar 13 QRs
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-neutral-100">
+            <p class="text-xs text-neutral-600 font-medium">
+              Descarga cada tarjeta en PNG o imprime las 13 juntas para plastificar.
+            </p>
+            <button onclick="window.print()"
+              class="bg-[#F46414] hover:bg-orange-600 text-white font-black text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+              <span>🖨️</span>
+              <span>Imprimir / Guardar PDF (13 mesas)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grilla de las 13 tarjetas QR -->
+        <div id="qr-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Renderizado por JS -->
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL DE ACCESO PIN PARA ADMIN
+  =================================================================== -->
+  <div id="modal-pin" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 no-print">
+    <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-2xl bg-[#F46414] text-white font-black text-2xl flex items-center justify-center mx-auto mb-3">
+        🔒
+      </div>
+      <h3 class="text-lg font-black text-neutral-900">Panel Administrador</h3>
+      <p class="text-xs text-neutral-500 mt-1 mb-4">Ingresa el PIN de acceso</p>
+      <input
+        type="password"
+        inputmode="numeric"
+        id="pin-input"
+        maxlength="10"
+        placeholder="PIN"
+        onkeydown="if(event.key==='Enter') verifyPin()"
+        class="w-full text-center tracking-[0.35em] text-xl font-black border-2 border-neutral-200 rounded-xl py-2.5 px-3 focus:outline-none focus:border-[#F46414] mb-3"
+      />
+      <p id="pin-error" class="hidden text-xs font-bold text-red-600 mb-3">PIN incorrecto.</p>
+      <div class="flex gap-2">
+        <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-neutral-100 font-bold text-neutral-700 text-sm">Cancelar</button>
+        <button onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl bg-[#F46414] font-extrabold text-white text-sm">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       SCRIPT PRINCIPAL (CATÁLOGO ACTUALIZADO + CONTADOR + 13 QRS)
+  =================================================================== -->
+  <script>
+    // ===================================================================
+    // 1. CONFIGURACIÓN SUPABASE Y PIN
+    //    Tabla en Supabase: "escaneos_qr" (columnas: id, mesa, created_at)
+    // ===================================================================
+    const CONFIG = {
+      SUPABASE_URL: "",      // Ej: "https://tuproyecto.supabase.co"
+      SUPABASE_ANON_KEY: "", // Ej: "eyJhbGciOiJIUzI1NiIsInR5cCI6..."
+      ADMIN_PIN: "1234"
+    };
+
+    const TOTAL_MESAS = 13;
+    const LOCAL_STORAGE_KEY = 'mama_china_qr_scans_v1';
+    const COOLDOWN_MS = 5 * 60 * 1000; // 5 minutos anti-recarga por sesión
+
+    // ===================================================================
+    // 2. CATÁLOGO Y PRECIOS ACTUALIZADOS EXACTOS (Fácil de editar)
+    // ===================================================================
+    const MENU_DATA = [
+      {
+        id: 'COMBOS',
+        label: 'Combos',
+        note: '',
+        items: [
+          { nombre: 'Combo 1', desc: 'Pechuga a la parrilla + 1 palito de anticucho + papas fritas + arroz + ensalada', precio: 20.00, art: 'combo' },
+          { nombre: 'Combo 2', desc: 'Chuleta o mollejita a la parrilla + 1 palito de anticucho + 1 chorizo artesanal + papas fritas + arroz + ensalada', precio: 24.00, art: 'combo' },
+          { nombre: 'Combo 3', desc: 'Pierna deshuesada + mollejitas + 1 palito de anticucho + chorizo artesanal + papas fritas + arroz + ensalada', precio: 28.00, art: 'combo' },
+          { nombre: 'Combo 4', desc: 'Churrasco o anticucho + rachi + chorizo artesanal + 1 hotdog + papas fritas + arroz + ensalada', precio: 33.00, art: 'combo' }
+        ]
+      },
+      {
+        id: 'SALCHIPAPAS',
+        label: 'Salchipapas',
+        note: '',
+        items: [
+          { nombre: 'Clásica', desc: 'Hotdog ahumado + papas fritas', precio: 9.00, art: 'salchipapa' },
+          { nombre: 'Especial', desc: 'Hotdog ahumado + huevo + papas fritas', precio: 10.00, art: 'salchipapa' },
+          { nombre: 'Choripapas', desc: 'Chorizo parrillero + papas fritas', precio: 11.00, art: 'salchipapa' },
+          { nombre: 'Pobre', desc: 'Hotdog ahumado + huevo + plátano + papas fritas', precio: 12.00, art: 'salchipapa' },
+          { nombre: 'Salchicucho', desc: 'Hotdog ahumado + trozos de anticucho de res + papas fritas', precio: 13.00, art: 'salchipapa' },
+          { nombre: 'Mamachina', desc: 'Hotdog ahumado + huevo + plátano + carne de hamburguesa + papas fritas', precio: 16.00, art: 'salchipapa' },
+          { nombre: 'China Power', desc: 'Hotdog ahumado + huevo + plátano + carne de hamburguesa + alita broaster + papas fritas', precio: 22.00, art: 'salchipapa' }
+        ]
+      },
+      {
+        id: 'PARRILLAS',
+        label: 'Parrillas',
+        note: 'Incluye papas fritas + arroz + ensalada',
+        items: [
+          { nombre: 'Mollejita', desc: 'Incluye papas fritas + arroz + ensalada', precio: 15.00, art: 'parrilla' },
+          { nombre: 'Deshuesada', desc: 'Incluye papas fritas + arroz + ensalada', precio: 15.00, art: 'parrilla' },
+          { nombre: 'Pechuga', desc: 'Incluye papas fritas + arroz + ensalada', precio: 15.00, art: 'parrilla' },
+          { nombre: 'Chuleta', desc: 'Incluye papas fritas + arroz + ensalada', precio: 15.00, art: 'parrilla' },
+          { nombre: 'Anticucho', desc: 'Incluye papas fritas + arroz + ensalada', precio: 18.00, art: 'parrilla' },
+          { nombre: 'Churrasco', desc: 'Incluye papas fritas + arroz + ensalada', precio: 18.00, art: 'parrilla' },
+          { nombre: 'Rachi', desc: 'Incluye papas fritas + arroz + ensalada', precio: 18.00, art: 'parrilla' }
+        ]
+      },
+      {
+        id: 'BROASTER & ALITAS',
+        label: 'Broaster & Alitas',
+        note: '',
+        items: [
+          { nombre: 'Broaster Ala', desc: 'Incluye papas fritas + arroz + ensalada', precio: 9.00, art: 'broaster' },
+          { nombre: 'Broaster Pierna', desc: 'Incluye papas fritas + arroz + ensalada', precio: 10.00, art: 'broaster' },
+          { nombre: 'Broaster Pecho', desc: 'Incluye papas fritas + arroz + ensalada', precio: 11.00, art: 'broaster' },
+          { nombre: 'Alitas Acevichadas', desc: 'Porción de alitas crujientes bañadas en salsa acevichada + papas', precio: 18.00, art: 'broaster' }
+        ]
+      },
+      {
+        id: 'HAMBURGUESAS',
+        label: 'Hamburguesas',
+        note: 'Incluye papas fritas + ensalada',
+        items: [
+          { nombre: 'Clásica', desc: 'Hamburguesa artesanal + papas + ensalada', precio: 8.00, art: 'hamburguesa' },
+          { nombre: 'Americana', desc: 'Hamburguesa artesanal + queso + papas + ensalada', precio: 9.00, art: 'hamburguesa' },
+          { nombre: 'Royal', desc: 'Hamburguesa artesanal + queso + jamón + huevo + papas + ensalada', precio: 10.00, art: 'hamburguesa' },
+          { nombre: 'Pobre', desc: 'Hamburguesa artesanal + queso + jamón + huevo + plátano + papas + ensalada', precio: 11.00, art: 'hamburguesa' },
+          { nombre: 'Burguer Crispi', desc: 'Pollo broaster crujiente + papas + ensalada', precio: 11.00, art: 'hamburguesa' },
+          { nombre: 'Chinaburguer', desc: 'Hamburguesa artesanal + queso + jamón + huevo + tocino + papas + ensalada', precio: 12.00, art: 'hamburguesa' }
+        ]
+      },
+      {
+        id: 'ADICIONALES',
+        label: 'Adicionales',
+        note: '',
+        items: [
+          { nombre: 'Hotdog', desc: 'Porción adicional de hotdog ahumado', precio: 3.00, art: 'adicional' },
+          { nombre: 'Arroz', desc: 'Porción adicional de arroz', precio: 4.00, art: 'adicional' },
+          { nombre: 'Chorizo', desc: 'Chorizo artesanal a la parrilla', precio: 5.00, art: 'adicional' },
+          { nombre: 'Anticucho', desc: 'Palito adicional de anticucho', precio: 5.00, art: 'adicional' },
+          { nombre: 'Papas', desc: 'Porción adicional de papas fritas', precio: 8.00, art: 'adicional' }
+        ]
+      },
+      {
+        id: 'BEBIDAS Y GASEOSAS',
+        label: 'Bebidas y Gaseosas',
+        note: 'Infusiones calientes, refrescos, gaseosas y cervezas',
+        items: [
+          { nombre: 'Té / Anís / Manzanilla', desc: 'Infusión caliente', precio: 2.00, art: 'bebida' },
+          { nombre: 'Café', desc: 'Taza caliente', precio: 2.50, art: 'bebida' },
+          { nombre: 'Chicha Morada', desc: 'Vaso refrescante', precio: 4.00, art: 'bebida' },
+          { nombre: 'Maracuyá', desc: 'Vaso refrescante', precio: 4.00, art: 'bebida' },
+          { nombre: 'Limonada', desc: 'Jarra fresca', precio: 10.00, art: 'bebida' },
+          { nombre: 'Vino', desc: 'Copa / botella personal', precio: 14.00, art: 'bebida' },
+          { nombre: 'Gaseosa Personal', desc: 'Inka Cola o Coca Cola', precio: 3.50, art: 'gaseosa' },
+          { nombre: 'Gaseosa Gordita', desc: 'Inka Cola o Coca Cola', precio: 5.00, art: 'gaseosa' },
+          { nombre: 'Gaseosa 1 Litro', desc: 'Inka Cola o Coca Cola', precio: 6.00, art: 'gaseosa' },
+          { nombre: 'Gaseosa 1 1/2 Litro', desc: 'Inka Cola o Coca Cola', precio: 9.00, art: 'gaseosa' },
+          { nombre: 'Gaseosa 3 Litros', desc: 'Inka Cola o Coca Cola', precio: 13.00, art: 'gaseosa' },
+          { nombre: 'Cerveza Pilsen', desc: 'Botella helada', precio: 8.00, art: 'cerveza' },
+          { nombre: 'Cerveza Negra', desc: 'Botella helada', precio: 9.00, art: 'cerveza' },
+          { nombre: 'Cerveza Trigo', desc: 'Botella helada', precio: 10.00, art: 'cerveza' }
+        ]
+      }
+    ];
+
+    // ===================================================================
+    // 3. ILUSTRACIONES SVG APETITOSAS POR TIPO DE PLATO (Dentro de círculos)
+    // ===================================================================
+    function getDishCircleSVG(artType) {
+      const illustrations = {
+        combo: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <defs>
+              <radialGradient id="g-combo" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#8C4A27"/>
+                <stop offset="100%" stop-color="#3B1C0A"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="50" fill="url(#g-combo)"/>
+            <ellipse cx="50" cy="56" rx="38" ry="26" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+            <!-- Arroz -->
+            <path d="M24 54 C24 41, 44 41, 44 54 Z" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>
+            <!-- Ensalada -->
+            <circle cx="62" cy="46" r="9" fill="#4ADE80"/>
+            <circle cx="67" cy="49" r="3" fill="#EF4444"/>
+            <!-- Carne a la parrilla -->
+            <ellipse cx="44" cy="60" rx="18" ry="11" fill="#9A3412" stroke="#451A03" stroke-width="1.5"/>
+            <path d="M33 56 L42 66 M40 54 L49 65 M47 55 L55 64" stroke="#290F02" stroke-width="2" stroke-linecap="round"/>
+            <!-- Papas fritas -->
+            <rect x="56" y="54" width="5" height="16" rx="2" fill="#FACC15" transform="rotate(15 58 62)"/>
+            <rect x="62" y="52" width="5" height="16" rx="2" fill="#EAB308" transform="rotate(28 64 60)"/>
+          </svg>`,
+
+        salchipapa: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <defs>
+              <radialGradient id="g-salchi" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#9A3412"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="50" fill="url(#g-salchi)"/>
+            <ellipse cx="50" cy="58" rx="38" ry="24" fill="#FFFFFF"/>
+            <!-- Papas doradas -->
+            <rect x="28" y="34" width="7" height="28" rx="3" fill="#FACC15" transform="rotate(-18 31 48)"/>
+            <rect x="38" y="30" width="7" height="30" rx="3" fill="#FDE047" transform="rotate(-6 41 45)"/>
+            <rect x="49" y="31" width="7" height="29" rx="3" fill="#FACC15" transform="rotate(8 52 45)"/>
+            <rect x="59" y="35" width="7" height="27" rx="3" fill="#EAB308" transform="rotate(20 62 48)"/>
+            <!-- Rodajas de hotdog -->
+            <ellipse cx="38" cy="54" rx="7" ry="5" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.5"/>
+            <ellipse cx="53" cy="51" rx="7" ry="5" fill="#EF4444" stroke="#7F1D1D" stroke-width="1.5"/>
+            <ellipse cx="47" cy="62" rx="7" ry="5" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.5"/>
+            <!-- Cremas -->
+            <path d="M32 46 Q46 40 60 47" stroke="#FEF08A" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>`,
+
+        parrilla: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <defs>
+              <radialGradient id="g-parrilla" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#7C2D12"/>
+                <stop offset="100%" stop-color="#290F02"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="50" fill="url(#g-parrilla)"/>
+            <ellipse cx="50" cy="58" rx="38" ry="24" fill="#FFFFFF"/>
+            <!-- Filete / Chuleta -->
+            <path d="M24 54 C24 38, 66 36, 66 52 C66 66, 48 68, 36 66 C26 64, 24 60, 24 54 Z" fill="#9A3412" stroke="#451A03" stroke-width="2"/>
+            <path d="M32 45 L42 61 M42 43 L52 61 M52 44 L60 59" stroke="#290F02" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Papitas y humo -->
+            <rect x="64" y="46" width="5" height="16" rx="2" fill="#FACC15" transform="rotate(14 66 54)"/>
+            <rect x="70" y="48" width="5" height="15" rx="2" fill="#EAB308" transform="rotate(24 72 55)"/>
+            <path d="M38 30 Q41 22 38 16 M52 29 Q55 21 52 15" stroke="#FDBA74" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>`,
+
+        broaster: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <defs>
+              <radialGradient id="g-broaster" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#FBBF24"/>
+                <stop offset="100%" stop-color="#B45309"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="50" fill="url(#g-broaster)"/>
+            <ellipse cx="50" cy="59" rx="38" ry="23" fill="#FFFFFF"/>
+            <!-- Presa de pollo crocante -->
+            <path d="M26 52 C24 36, 44 28, 56 36 C66 42, 62 56, 48 60 C36 63, 28 60, 26 52 Z" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+            <path d="M58 51 L72 58" stroke="#FEF3C7" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="74" cy="56" r="4" fill="#FEF3C7"/>
+            <circle cx="71" cy="61" r="4" fill="#FEF3C7"/>
+            <!-- Crocante -->
+            <circle cx="38" cy="43" r="2.2" fill="#FDE68A"/>
+            <circle cx="47" cy="49" r="2.2" fill="#FDE68A"/>
+            <circle cx="34" cy="52" r="2" fill="#FDE68A"/>
+          </svg>`,
+
+        hamburguesa: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <defs>
+              <radialGradient id="g-burger" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#EA580C"/>
+                <stop offset="100%" stop-color="#7C2D12"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="50" fill="url(#g-burger)"/>
+            <!-- Pan superior -->
+            <path d="M22 44 C22 24, 78 24, 78 44 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+            <circle cx="38" cy="33" r="1.8" fill="#FEF3C7"/>
+            <circle cx="50" cy="30" r="1.8" fill="#FEF3C7"/>
+            <circle cx="62" cy="34" r="1.8" fill="#FEF3C7"/>
+            <!-- Lechuga -->
+            <path d="M19 47 Q30 42 40 47 T60 47 T81 47" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <!-- Carne y queso -->
+            <rect x="21" y="50" width="58" height="10" rx="5" fill="#5A2E14"/>
+            <polygon points="28,50 72,50 60,59 40,59" fill="#FACC15"/>
+            <!-- Pan inferior -->
+            <path d="M22 62 L78 62 C78 72, 22 72, 22 62 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+          </svg>`,
+
+        adicional: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <circle cx="50" cy="50" r="50" fill="#F46414"/>
+            <ellipse cx="50" cy="56" rx="34" ry="22" fill="#FFFFFF"/>
+            <rect x="34" y="34" width="7" height="24" rx="3" fill="#FACC15" transform="rotate(-12 37 46)"/>
+            <rect x="46" y="32" width="7" height="26" rx="3" fill="#FDE047"/>
+            <rect x="58" y="35" width="7" height="23" rx="3" fill="#EAB308" transform="rotate(14 61 46)"/>
+          </svg>`,
+
+        bebida: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <circle cx="50" cy="50" r="50" fill="#6D28D9"/>
+            <polygon points="33,26 67,26 61,76 39,76" fill="#FFFFFF" opacity="0.95"/>
+            <polygon points="36,36 64,36 59,73 41,73" fill="#7E22CE"/>
+            <path d="M54 26 L62 14" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="46" cy="48" r="4" fill="#FFFFFF" opacity="0.35"/>
+          </svg>`,
+
+        gaseosa: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <circle cx="50" cy="50" r="50" fill="#DC2626"/>
+            <rect x="42" y="16" width="16" height="8" rx="3" fill="#111827"/>
+            <path d="M42 24 L35 38 V76 C35 80 65 80 65 76 V38 L58 24 Z" fill="#1F2937" stroke="#FFFFFF" stroke-width="2.5"/>
+            <rect x="35" y="45" width="30" height="14" fill="#F46414"/>
+            <rect x="35" y="51" width="30" height="4" fill="#FACC15"/>
+          </svg>`,
+
+        cerveza: `
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <circle cx="50" cy="50" r="50" fill="#D97706"/>
+            <rect x="32" y="32" width="30" height="42" rx="5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
+            <path d="M62 40 H70 C74 40 74 60 70 60 H62" stroke="#FFFFFF" stroke-width="4.5" fill="none"/>
+            <circle cx="38" cy="29" r="7" fill="#FFFFFF"/>
+            <circle cx="47" cy="26" r="8" fill="#FFFFFF"/>
+            <circle cx="57" cy="29" r="7" fill="#FFFFFF"/>
+          </svg>`
+      };
+
+      return illustrations[artType] || illustrations.combo;
+    }
+
+    // ===================================================================
+    // 4. ESTADO GLOBAL DE LA APLICACIÓN
+    // ===================================================================
+    let state = {
+      currentMesa: null,
+      selectedCategory: 'TODOS',
+      searchQuery: '',
+      adminTab: 'stats',
+      logoTapCount: 0,
+      logoTapTimer: null,
+      lastCounts: {}
+    };
+
+    function isSupabaseReady() {
+      return Boolean(
+        CONFIG.SUPABASE_URL && CONFIG.SUPABASE_URL.trim() &&
+        CONFIG.SUPABASE_ANON_KEY && CONFIG.SUPABASE_ANON_KEY.trim()
+      );
+    }
+
+    function formatPrice(val) {
+      return 'S/ ' + Number(val).toFixed(2);
+    }
+
+    // ===================================================================
+    // 5. CONTADOR SILENCIOSO DE ESCANEOS POR MESA (?mesa=1..13)
+    // ===================================================================
+    async function registerMesaScan(mesaNum) {
+      if (!mesaNum || mesaNum < 1 || mesaNum > TOTAL_MESAS) return;
+
+      // Bloqueo anti-recarga de 5 minutos por sesión
+      const sessionKey = `mc_qr_cooldown_mesa_${mesaNum}`;
+      const lastTs = parseInt(sessionStorage.getItem(sessionKey) || '0', 10);
+      if (Date.now() - lastTs < COOLDOWN_MS) {
+        return;
+      }
+      sessionStorage.setItem(sessionKey, String(Date.now()));
+
+      if (isSupabaseReady()) {
+        try {
+          const endpoint = `${CONFIG.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/escaneos_qr`;
+          await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': CONFIG.SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${CONFIG.SUPABASE_ANON_KEY}`,
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify({ mesa: mesaNum })
+          });
+        } catch (err) {
+          console.error('Error registrando escaneo en Supabase:', err);
+        }
+      } else {
+        const localScans = getLocalScans();
+        localScans.push({
+          id: Date.now(),
+          mesa: mesaNum,
+          created_at: new Date().toISOString()
+        });
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(localScans));
+        } catch (e) {}
+      }
+    }
+
+    function getLocalScans() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    // ===================================================================
+    // 6. VISTA CLIENTE: RENDERIZADO DE CARTA ESTILO CANVA (PAPEL RASGADO)
+    // ===================================================================
+    function isValidMesa(m) {
+      return Number.isInteger(m) && m >= 1 && m <= TOTAL_MESAS;
+    }
+
+    function renderMesaBanner() {
+      const banner = document.getElementById('mesa-banner');
+      const textEl = document.getElementById('mesa-banner-text');
+      if (isValidMesa(state.currentMesa)) {
+        banner.classList.remove('hidden');
+        textEl.innerHTML = `Estás viendo la carta en la <span class="text-[#F46414] font-black">Mesa #${state.currentMesa}</span> • El mozo tomará tu pedido`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      const tabs = [{ id: 'TODOS', label: 'Todos' }, ...MENU_DATA];
+
+      container.innerHTML = tabs.map(cat => {
+        const active = !state.searchQuery && state.selectedCategory === cat.id;
+        return `<button onclick="selectCategory('${cat.id}')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide whitespace-nowrap transition ${
+            active
+              ? 'bg-[#F46414] text-white shadow-md scale-[1.02]'
+              : 'bg-[#5A2E14] text-orange-100 hover:bg-[#F46414]/80 border border-orange-900/60'
+          }">${cat.label}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      state.searchQuery = '';
+      document.getElementById('menu-search').value = '';
+      document.getElementById('btn-clear-search').classList.add('hidden');
+      renderCategoryTabs();
+      renderMenuList();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      document.getElementById('btn-clear-search').classList.toggle('hidden', !state.searchQuery);
+      renderCategoryTabs();
+      renderMenuList();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('menu-search').value = '';
+      document.getElementById('btn-clear-search').classList.add('hidden');
+      renderCategoryTabs();
+      renderMenuList();
+    }
+
+    function renderMenuList() {
+      const listEl = document.getElementById('menu-list');
+      const emptyEl = document.getElementById('menu-empty');
+      const titleEl = document.getElementById('current-category-title');
+      const noteEl = document.getElementById('current-category-note');
+      const countEl = document.getElementById('current-category-count');
+
+      let itemsToShow = [];
+      const showCategoryTag = state.selectedCategory === 'TODOS' || Boolean(state.searchQuery);
+
+      if (state.searchQuery) {
+        titleEl.textContent = `Resultados: "${state.searchQuery}"`;
+        noteEl.classList.add('hidden');
+        MENU_DATA.forEach(cat => {
+          cat.items.forEach(item => {
+            const haystack = `${item.nombre} ${item.desc} ${cat.label}`.toLowerCase();
+            if (haystack.includes(state.searchQuery)) {
+              itemsToShow.push({ ...item, catLabel: cat.label });
+            }
+          });
+        });
+      } else if (state.selectedCategory === 'TODOS') {
+        titleEl.textContent = 'Toda la Carta';
+        noteEl.classList.add('hidden');
+        MENU_DATA.forEach(cat => {
+          cat.items.forEach(item => {
+            itemsToShow.push({ ...item, catLabel: cat.label });
+          });
+        });
+      } else {
+        const cat = MENU_DATA.find(c => c.id === state.selectedCategory) || MENU_DATA[0];
+        titleEl.textContent = cat.label;
+        if (cat.note) {
+          noteEl.textContent = cat.note;
+          noteEl.classList.remove('hidden');
+        } else {
+          noteEl.classList.add('hidden');
+        }
+        itemsToShow = cat.items.map(i => ({ ...i, catLabel: cat.label }));
+      }
+
+      countEl.textContent = `${itemsToShow.length} ${itemsToShow.length === 1 ? 'plato' : 'platos'}`;
+
+      if (itemsToShow.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      // Renderizado estilo papel rasgado alternando impares (foto izquierda) y pares (foto derecha)
+      listEl.innerHTML = itemsToShow.map((item, idx) => {
+        const isOdd = idx % 2 === 0; // idx 0 = plato 1 (impar), idx 1 = plato 2 (par)
+        const priceStr = formatPrice(item.precio);
+
+        if (isOdd) {
+          // PLATO IMPAR: Foto circular a la izquierda, pastilla naranja S/ XX.XX superpuesta abajo a la izquierda
+          return `
+            <article class="relative flex items-center pt-1 pb-2">
+              <!-- Papel rasgado blanco -->
+              <div class="w-full bg-white torn-paper-right shadow-lg pl-28 sm:pl-34 pr-5 py-4 min-h-[104px] flex flex-col justify-center">
+                ${showCategoryTag ? `<span class="text-[10px] font-black uppercase tracking-wider text-amber-800/70 mb-0.5">${item.catLabel}</span>` : ''}
+                <h3 class="font-black text-lg sm:text-xl text-[#E85A0C] leading-tight">
+                  ${item.nombre}
+                </h3>
+                <p class="text-xs sm:text-sm font-semibold text-[#4A2511] leading-snug mt-1">
+                  ${item.desc}
+                </p>
+              </div>
+
+              <!-- Foto circular superpuesta a la izquierda -->
+              <div class="absolute left-0 top-1/2 -translate-y-1/2 w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white shadow-xl overflow-hidden bg-[#3B1C0A] z-10">
+                ${getDishCircleSVG(item.art)}
+              </div>
+
+              <!-- Pastilla naranja de precio superpuesta abajo a la izquierda -->
+              <div class="absolute left-1 -bottom-1 z-20 bg-[#F46414] text-white font-black text-sm sm:text-base px-3.5 py-1 rounded-full shadow-md border-2 border-white">
+                ${priceStr}
+              </div>
+            </article>
+          `;
+        } else {
+          // PLATO PAR: Foto circular a la derecha, pastilla naranja S/ XX.XX superpuesta abajo a la derecha
+          return `
+            <article class="relative flex items-center pt-1 pb-2">
+              <!-- Papel rasgado blanco -->
+              <div class="w-full bg-white torn-paper-left shadow-lg pr-28 sm:pr-34 pl-5 py-4 min-h-[104px] flex flex-col justify-center">
+                ${showCategoryTag ? `<span class="text-[10px] font-black uppercase tracking-wider text-amber-800/70 mb-0.5">${item.catLabel}</span>` : ''}
+                <h3 class="font-black text-lg sm:text-xl text-[#E85A0C] leading-tight">
+                  ${item.nombre}
+                </h3>
+                <p class="text-xs sm:text-sm font-semibold text-[#4A2511] leading-snug mt-1">
+                  ${item.desc}
+                </p>
+              </div>
+
+              <!-- Foto circular superpuesta a la derecha -->
+              <div class="absolute right-0 top-1/2 -translate-y-1/2 w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white shadow-xl overflow-hidden bg-[#3B1C0A] z-10">
+                ${getDishCircleSVG(item.art)}
+              </div>
+
+              <!-- Pastilla naranja de precio superpuesta abajo a la derecha -->
+              <div class="absolute right-1 -bottom-1 z-20 bg-[#F46414] text-white font-black text-sm sm:text-base px-3.5 py-1 rounded-full shadow-md border-2 border-white">
+                ${priceStr}
+              </div>
+            </article>
+          `;
+        }
+      }).join('');
+    }
+
+    // ===================================================================
+    // 7. ACCESO ADMIN OCULTO (5 TOQUES EN LOGO O ?admin=1 + PIN "1234")
+    // ===================================================================
+    function handleLogoTap() {
+      state.logoTapCount++;
+      clearTimeout(state.logoTapTimer);
+      state.logoTapTimer = setTimeout(() => { state.logoTapCount = 0; }, 1500);
+      if (state.logoTapCount >= 5) {
+        state.logoTapCount = 0;
+        requestAdminAccess();
+      }
+    }
+
+    function requestAdminAccess() {
+      if (sessionStorage.getItem('mc_admin_unlocked') === '1') {
+        openAdminView();
+        return;
+      }
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error').classList.add('hidden');
+      document.getElementById('modal-pin').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pin-input').focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('modal-pin').classList.add('hidden');
+    }
+
+    function verifyPin() {
+      const val = document.getElementById('pin-input').value.trim();
+      if (val === CONFIG.ADMIN_PIN) {
+        sessionStorage.setItem('mc_admin_unlocked', '1');
+        closePinModal();
+        openAdminView();
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+      }
+    }
+
+    function openAdminView() {
+      document.getElementById('view-cliente').classList.add('hidden');
+      document.getElementById('view-admin').classList.remove('hidden');
+      switchAdminTab(state.adminTab);
+    }
+
+    function exitAdmin() {
+      document.getElementById('view-admin').classList.add('hidden');
+      document.getElementById('view-cliente').classList.remove('hidden');
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      const btnStats = document.getElementById('tab-btn-stats');
+      const btnQrs = document.getElementById('tab-btn-qrs');
+      const secStats = document.getElementById('admin-tab-stats');
+      const secQrs = document.getElementById('admin-tab-qrs');
+
+      if (tab === 'stats') {
+        btnStats.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-[#F46414] text-white shadow-xs transition';
+        btnQrs.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm text-neutral-600 hover:bg-neutral-100 transition';
+        secStats.classList.remove('hidden');
+        secQrs.classList.add('hidden');
+        loadAndRenderStats();
+      } else {
+        btnQrs.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-[#F46414] text-white shadow-xs transition';
+        btnStats.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm text-neutral-600 hover:bg-neutral-100 transition';
+        secQrs.classList.remove('hidden');
+        secStats.classList.add('hidden');
+        initQRBaseUrl();
+        generateAllQRs();
+      }
+    }
+
+    // ===================================================================
+    // 8. PANEL 1: CONTADOR REAL POR MESA (MESA 1 A MESA 13) + CSV
+    // ===================================================================
+    async function loadAndRenderStats() {
+      const banner = document.getElementById('db-status-banner');
+      let scans = [];
+
+      if (isSupabaseReady()) {
+        banner.className = 'rounded-2xl p-3.5 border bg-emerald-50 border-emerald-200 text-emerald-900 flex items-center justify-between gap-2';
+        banner.innerHTML = `<span class="text-xs sm:text-sm font-extrabold">🟢 Conectado a Supabase (Nube en tiempo real)</span>`;
+
+        try {
+          const endpoint = `${CONFIG.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/escaneos_qr?select=id,mesa,created_at&order=created_at.desc&limit=5000`;
+          const res = await fetch(endpoint, {
+            headers: {
+              'apikey': CONFIG.SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${CONFIG.SUPABASE_ANON_KEY}`
+            }
+          });
+          if (!res.ok) throw new Error('Error de lectura');
+          scans = await res.json();
+        } catch (err) {
+          banner.className = 'rounded-2xl p-3.5 border bg-red-50 border-red-200 text-red-900 flex items-center justify-between gap-2';
+          banner.innerHTML = `<span class="text-xs sm:text-sm font-extrabold">⚠️ Error leyendo Supabase (Verifica URL, Key y políticas RLS)</span>`;
+          scans = [];
+        }
+      } else {
+        banner.className = 'rounded-2xl p-3.5 border bg-amber-50 border-amber-300 text-amber-950 flex items-center justify-between gap-2';
+        banner.innerHTML = `<span class="text-xs sm:text-sm font-extrabold">🟡 Modo Local (Configura Supabase en el bloque CONFIG para ver todos los celulares)</span>`;
+        scans = getLocalScans();
+      }
+
+      const counts = {};
+      for (let m = 1; m <= TOTAL_MESAS; m++) counts[m] = 0;
+
+      let totalGeneral = 0;
+      scans.forEach(row => {
+        const m = parseInt(row.mesa, 10);
+        if (m >= 1 && m <= TOTAL_MESAS) {
+          counts[m]++;
+          totalGeneral++;
+        }
+      });
+
+      state.lastCounts = counts;
+      const maxCount = Math.max(1, ...Object.values(counts));
+
+      document.getElementById('kpi-total').textContent = totalGeneral;
+
+      const tbody = document.getElementById('mesa-table-tbody');
+      let rowsHtml = '';
+      for (let m = 1; m <= TOTAL_MESAS; m++) {
+        const qty = counts[m];
+        const pct = Math.round((qty / maxCount) * 100);
+        rowsHtml += `
+          <tr class="hover:bg-neutral-50">
+            <td class="py-3 px-4 font-extrabold text-neutral-900">Mesa ${m}</td>
+            <td class="py-3 px-4">
+              <div class="w-full bg-neutral-100 rounded-full h-2.5 overflow-hidden">
+                <div class="bg-[#F46414] h-2.5 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-right">
+              <span class="inline-block min-w-[3rem] text-center font-black px-3 py-1 rounded-full text-xs sm:text-sm ${
+                qty > 0 ? 'bg-[#3B1C0A] text-white' : 'bg-neutral-100 text-neutral-500'
+              }">${qty}</span>
+            </td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function exportStatsCSV() {
+      const lines = ['Mesa,Escaneos'];
+      let total = 0;
+      for (let m = 1; m <= TOTAL_MESAS; m++) {
+        const c = state.lastCounts[m] || 0;
+        total += c;
+        lines.push(`Mesa ${m},${c}`);
+      }
+      lines.push(`Total,${total}`);
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `escaneos_qr_mama_china_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ===================================================================
+    // 9. PANEL 2: GENERADOR DE LOS 13 CÓDIGOS QR (PNG + PDF/IMPRESIÓN)
+    // ===================================================================
+    function initQRBaseUrl() {
+      const input = document.getElementById('base-url-input');
+      if (input.value.trim()) return;
+      if (window.location.protocol.startsWith('http')) {
+        input.value = window.location.origin + window.location.pathname;
+      } else {
+        input.value = 'https://tu-usuario.github.io/carta-mama-china/';
+      }
+    }
+
+    function getCleanBaseUrl() {
+      const raw = document.getElementById('base-url-input').value.trim();
+      if (!raw) return 'https://tu-usuario.github.io/carta-mama-china/';
+      return raw.split('?')[0];
+    }
+
+    function generateAllQRs() {
+      const baseUrl = getCleanBaseUrl();
+      const grid = document.getElementById('qr-grid');
+      grid.innerHTML = '';
+
+      for (let m = 1; m <= TOTAL_MESAS; m++) {
+        const fullUrl = `${baseUrl}?mesa=${m}`;
+        const card = document.createElement('div');
+        card.className = 'qr-print-card bg-white rounded-2xl overflow-hidden shadow-sm border-2 border-[#F46414] flex flex-col justify-between';
+        card.innerHTML = `
+          <div class="bg-[#5A2E14] text-center py-3 px-3 border-b-4 border-[#F46414]">
+            <p class="text-[11px] font-black tracking-widest text-orange-200 uppercase">MAMÁ CHINA · PARRILLAS &amp; BROASTER</p>
+            <h4 class="text-2xl font-black text-white tracking-tight mt-0.5">MESA ${m}</h4>
+          </div>
+
+          <div class="p-4 text-center flex-1 flex flex-col items-center justify-center">
+            <div id="qr-container-${m}" class="qr-box p-2 bg-white rounded-xl border border-neutral-200 inline-block mb-3"></div>
+            <p class="text-xs font-black text-white uppercase tracking-wide bg-[#F46414] px-3.5 py-1 rounded-full">
+              ESCANEA Y MIRA LA CARTA
+            </p>
+            <p class="text-[10px] text-neutral-400 mt-2 break-all px-2">${fullUrl}</p>
+          </div>
+
+          <div class="bg-neutral-50 border-t border-neutral-200 p-2.5 no-print">
+            <button onclick="downloadQRCardPNG(${m})"
+              class="w-full bg-[#3B1C0A] hover:bg-[#5A2E14] text-white text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
+              ⬇ Descargar PNG
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const qrEl = document.getElementById(`qr-container-${m}`);
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(qrEl, {
+            text: fullUrl,
+            width: 170,
+            height: 170,
+            colorDark: '#3B1C0A',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } else {
+          qrEl.innerHTML = `<p class="text-xs text-red-600 font-bold p-4">Cargando QRCode.js...</p>`;
+        }
+      }
+    }
+
+    function downloadQRCardPNG(mesaNum) {
+      const qrContainer = document.getElementById(`qr-container-${mesaNum}`);
+      const qrCanvas = qrContainer.querySelector('canvas');
+      const qrImg = qrContainer.querySelector('img');
+      const source = qrCanvas || qrImg;
+      if (!source) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 600;
+      canvas.height = 760;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#F46414';
+      ctx.lineWidth = 16;
+      ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+
+      ctx.fillStyle = '#5A2E14';
+      ctx.fillRect(16, 16, canvas.width - 32, 150);
+
+      ctx.fillStyle = '#F46414';
+      ctx.fillRect(16, 166, canvas.width - 32, 12);
+
+      ctx.fillStyle = '#FED7AA';
+      ctx.font = 'bold 21px Inter, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('MAMÁ CHINA · PARRILLAS & BROASTER', canvas.width / 2, 68);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 62px Inter, Arial, sans-serif';
+      ctx.fillText(`MESA ${mesaNum}`, canvas.width / 2, 142);
+
+      const qrSize = 360;
+      ctx.drawImage(source, (canvas.width - qrSize) / 2, 215, qrSize, qrSize);
+
+      ctx.fillStyle = '#F46414';
+      ctx.fillRect(90, 610, 420, 56);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 24px Inter, Arial, sans-serif';
+      ctx.fillText('ESCANEA Y MIRA LA CARTA', canvas.width / 2, 646);
+
+      const urlText = `${getCleanBaseUrl()}?mesa=${mesaNum}`;
+      ctx.fillStyle = '#666666';
+      ctx.font = '600 16px Inter, Arial, sans-serif';
+      ctx.fillText(urlText.slice(0, 56), canvas.width / 2, 708);
+
+      const link = document.createElement('a');
+      link.download = `QR_Mesa_${mesaNum}_MamaChina.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // ===================================================================
+    // 10. INICIALIZACIÓN
+    // ===================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const mesaParam = parseInt(params.get('mesa'), 10);
+
+      if (isValidMesa(mesaParam)) {
+        state.currentMesa = mesaParam;
+        registerMesaScan(mesaParam);
+      }
+
+      renderMesaBanner();
+      renderCategoryTabs();
+      renderMenuList();
+
+      if (params.get('admin') === '1') {
+        requestAdminAccess();
+      }
+    });
+  </script>
+</body>
+</html>
