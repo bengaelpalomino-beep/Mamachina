@@ -6,49 +6,66 @@
   <title>Mamá China - Parrillas &amp; Broaster | Carta Menú</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Lobster (caligrafía chicha), Titan One (títulos gruesos) e Inter -->
+  <!-- Google Fonts: Pacifico (caligrafía chicha), Permanent Marker (tag grafiti), Anton (impacto) y Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Lobster&family=Titan+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Pacifico&family=Permanent+Marker&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <!-- QRCode.js desde CDN fiable para generar los 13 códigos QR -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 
   <style>
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #070709;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background-color: #060609;
       color: #ffffff;
       -webkit-tap-highlight-color: transparent;
     }
 
     .font-chicha-script {
-      font-family: 'Lobster', cursive;
+      font-family: 'Pacifico', cursive;
+    }
+
+    .font-graffiti-tag {
+      font-family: 'Permanent Marker', cursive;
     }
 
     .font-chicha-title {
-      font-family: 'Titan One', sans-serif;
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.04em;
     }
 
-    /* Fondo negro profundo con destellos y textura de cartel callejero */
-    .bg-chicha-dark {
-      background-color: #070709;
+    /* 1. BASE NEGRO ASFALTO + TEXTURA DE MURO URBANO + AERÓGRAFO NEÓN */
+    .graffiti-wall-bg {
+      background-color: #060609;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(255, 0, 127, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 15% 28%, rgba(255, 230, 0, 0.06) 0%, transparent 35%),
-        radial-gradient(circle at 85% 65%, rgba(0, 212, 255, 0.07) 0%, transparent 40%);
+        /* Nubes de aerógrafo neón difuminadas */
+        radial-gradient(circle at 12% 10%, rgba(255, 0, 127, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(255, 212, 0, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 82% 45%, rgba(0, 229, 255, 0.20) 0%, transparent 44%),
+        radial-gradient(circle at 14% 62%, rgba(57, 255, 20, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(255, 94, 0, 0.25) 0%, transparent 48%),
+        /* Textura granulada sutil de muro / concreto pintado */
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 7px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.35) 0px, rgba(0, 0, 0, 0.35) 3px, transparent 3px, transparent 9px);
     }
 
-    /* Relleno degradado vibrante estilo Elliot Tupac */
-    .text-chicha-gradient {
-      background: linear-gradient(180deg, #FFE600 0%, #FF6B00 52%, #FF007F 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Cinta / Listón Verde Neón 3D */
+    /* Cinta / Listón Verde Neón 3D estilo cartel chicha */
     .ribbon-chicha {
-      background: linear-gradient(180deg, #58E600 0%, #27B800 55%, #1A8700 100%);
-      box-shadow: 0 5px 0 #0A3800, 0 8px 18px rgba(88, 230, 0, 0.35);
+      background: linear-gradient(180deg, #52FF00 0%, #24B800 55%, #137800 100%);
+      box-shadow: 0 5px 0 #072E00, 0 10px 22px rgba(57, 255, 20, 0.42);
+    }
+
+    /* Tarjetas semitransparentes con desenfoque para dejar lucir el muro grafiti */
+    .chicha-card-glass {
+      background: rgba(10, 10, 15, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Etiqueta de precio estilo sticker/tag callejero inclinado */
+    .price-tag-sticker {
+      transform: rotate(-2deg);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.85), 0 0 10px rgba(255, 255, 255, 0.12);
     }
 
     /* Ocultar barra de scroll en píldoras */
@@ -94,138 +111,221 @@
         break-inside: avoid !important;
         page-break-inside: avoid !important;
         box-shadow: none !important;
-        border: 3px solid #FF007F !important;
+        border: 3px solid #ff007f !important;
       }
     }
   </style>
 </head>
-<body class="bg-chicha-dark text-white min-h-screen flex flex-col">
+<body class="graffiti-wall-bg text-white min-h-screen flex flex-col">
+
+  <!-- ===================================================================
+       CAPA DECORATIVA FIJA DE MURO GRAFITI Y CARTEL CHICHA PERUANO
+       (Volutas peruanas, estrellas 8 puntas, flechas, drips spray y llamas)
+  =================================================================== -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none no-print" aria-hidden="true">
+    <svg class="w-full h-full opacity-80" viewBox="0 0 800 1400" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- Patrón sutil de puntos spray y micro-estrellas repetitivas -->
+        <pattern id="sprayDotsPattern" width="160" height="160" patternUnits="userSpaceOnUse">
+          <circle cx="18" cy="24" r="2.2" fill="#ff007f" opacity="0.45"/>
+          <circle cx="24" cy="20" r="1.1" fill="#ffd400" opacity="0.6"/>
+          <circle cx="138" cy="42" r="2.5" fill="#00e5ff" opacity="0.45"/>
+          <circle cx="144" cy="48" r="1.2" fill="#39ff14" opacity="0.55"/>
+          <circle cx="76" cy="118" r="2" fill="#ff5e00" opacity="0.45"/>
+          <circle cx="82" cy="112" r="1" fill="#ffffff" opacity="0.35"/>
+          <path d="M120 122 L122 127 L127 129 L122 131 L120 136 L118 131 L113 129 L118 127 Z" fill="#ffd400" opacity="0.35"/>
+        </pattern>
+      </defs>
+
+      <!-- Capa base repetitiva de salpicaduras spray -->
+      <rect width="800" height="1400" fill="url(#sprayDotsPattern)" />
+
+      <!-- Chorreados (Drips) de pintura neón desde el borde superior -->
+      <g opacity="0.72">
+        <path d="M40 0 H76 V34 C76 42 66 42 66 34 V18 C66 13 58 13 58 18 V52 C58 60 48 60 48 52 V14 C48 9 40 9 40 14 Z" fill="#ff007f"/>
+        <path d="M715 0 H755 V26 C755 34 745 34 745 26 V12 C745 8 737 8 737 12 V48 C737 56 727 56 727 48 V18 C727 12 715 12 715 18 Z" fill="#00e5ff"/>
+        <path d="M365 0 H392 V22 C392 29 383 29 383 22 V10 C383 6 375 6 375 10 V36 C375 43 365 43 365 36 Z" fill="#39ff14"/>
+      </g>
+
+      <!-- Volutas ornamentales chicha peruanas (Swirls) en laterales -->
+      <g fill="none" stroke-linecap="round">
+        <!-- Lateral izquierdo superior -->
+        <path d="M-10 190 C45 175, 75 215, 45 245 C25 265, 5 245, 22 225 C34 212, 48 224, 38 234" stroke="#ffd400" stroke-width="5" opacity="0.55"/>
+        <path d="M-5 275 C55 265, 85 305, 50 330" stroke="#ff007f" stroke-width="4" opacity="0.5"/>
+        <!-- Lateral derecho superior -->
+        <path d="M810 185 C755 170, 725 210, 755 240 C775 260, 795 240, 778 220 C766 207, 752 219, 762 229" stroke="#00e5ff" stroke-width="5" opacity="0.55"/>
+        <path d="M805 270 C745 260, 715 300, 750 325" stroke="#ff5e00" stroke-width="4" opacity="0.5"/>
+
+        <!-- Lateral izquierdo medio -->
+        <path d="M-12 640 C50 620, 88 670, 48 705 C24 725, 2 700, 24 678" stroke="#39ff14" stroke-width="5" opacity="0.45"/>
+        <!-- Lateral derecho medio -->
+        <path d="M812 760 C750 740, 712 790, 752 825 C776 845, 798 820, 776 798" stroke="#ff007f" stroke-width="5" opacity="0.45"/>
+
+        <!-- Volutas inferiores -->
+        <path d="M-10 1120 C55 1100, 90 1150, 48 1185 C22 1205, 4 1180, 26 1158" stroke="#ff5e00" stroke-width="5" opacity="0.5"/>
+        <path d="M810 1140 C745 1120, 710 1170, 752 1205 C778 1225, 796 1200, 774 1178" stroke="#ffd400" stroke-width="5" opacity="0.5"/>
+      </g>
+
+      <!-- Flechas de grafiti callejero -->
+      <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+        <!-- Flecha arriba izquierda -->
+        <path d="M26 390 Q65 410 52 455" stroke="#39ff14"/>
+        <polyline points="40,444 52,457 65,446" stroke="#39ff14"/>
+        <!-- Flecha derecha -->
+        <path d="M775 520 Q730 545 748 592" stroke="#ffd400"/>
+        <polyline points="734,583 749,594 760,579" stroke="#ffd400"/>
+        <!-- Flecha abajo izquierda -->
+        <path d="M30 920 Q72 935 60 982" stroke="#00e5ff"/>
+        <polyline points="47,971 60,984 73,972" stroke="#00e5ff"/>
+      </g>
+
+      <!-- Estrellas destellantes de 8 puntas estilo cartel chicha -->
+      <g opacity="0.7">
+        <path d="M82 95 L87 110 L102 115 L87 120 L82 135 L77 120 L62 115 L77 110 Z" fill="#ffd400"/>
+        <path d="M718 105 L723 120 L738 125 L723 130 L718 145 L713 130 L698 125 L713 120 Z" fill="#ff007f"/>
+        <path d="M55 545 L59 557 L71 561 L59 565 L55 577 L51 565 L39 561 L51 557 Z" fill="#ff5e00"/>
+        <path d="M742 965 L746 977 L758 981 L746 985 L742 997 L738 985 L726 981 L738 977 Z" fill="#39ff14"/>
+      </g>
+
+      <!-- Siluetas sutiles de llamas de parrilla en el fondo inferior -->
+      <g opacity="0.22">
+        <path d="M95 1400 C80 1345, 125 1315, 118 1265 C148 1295, 165 1335, 148 1400 Z" fill="#ff5e00"/>
+        <path d="M112 1400 C104 1365, 130 1345, 126 1315 C144 1335, 152 1360, 142 1400 Z" fill="#ffd400"/>
+        <path d="M665 1400 C650 1340, 695 1310, 688 1255 C720 1290, 738 1332, 720 1400 Z" fill="#ff007f"/>
+        <path d="M684 1400 C675 1362, 702 1340, 698 1308 C716 1330, 724 1358, 714 1400 Z" fill="#ffd400"/>
+      </g>
+    </svg>
+  </div>
 
   <!-- ===================================================================
        1. VISTA CLIENTE: CARTA DIGITAL ESTILO GRAFITI / CARTEL CHICHA
   =================================================================== -->
-  <div id="view-cliente" class="flex-1 flex flex-col relative overflow-x-hidden no-print">
+  <div id="view-cliente" class="flex-1 flex flex-col relative z-10 overflow-x-hidden no-print">
 
-    <!-- CABECERA IMPACTANTE ESTILO CARTEL CHICHA PERUANO -->
-    <header class="relative z-10 max-w-2xl w-full mx-auto px-3 pt-4 pb-3 text-center">
+    <!-- CABECERA IMPACTANTE ESTILO STICKER CHICHA PERUANO -->
+    <header class="relative max-w-2xl w-full mx-auto px-3 pt-4 pb-3 text-center">
 
-      <!-- Insignia Sticker de Mesa (solo aparece si entra con ?mesa=1..13) -->
+      <!-- Badge Sticker de Mesa (solo aparece si entra con ?mesa=1..13) -->
       <div id="mesa-banner" class="hidden mb-2.5">
-        <div class="inline-flex items-center gap-2 bg-[#121218] border-2 border-[#58E600] text-white rounded-full px-4 py-1 shadow-[0_0_15px_rgba(88,230,0,0.3)] text-xs font-extrabold tracking-wide">
+        <div class="inline-flex items-center gap-2 bg-[#0c0c12]/95 border-2 border-[#39ff14] text-white rounded-full px-4 py-1.5 shadow-[0_0_18px_rgba(57,255,20,0.4)] text-xs font-extrabold tracking-wide transform -rotate-1">
           <span>📍</span>
           <span id="mesa-banner-text"></span>
         </div>
       </div>
 
-      <!-- Logo Principal MAMÁ CHINA con doble borde sticker (blanco exterior + negro grueso) y degradado -->
+      <!-- Logo Principal MAMÁ CHINA con doble borde sticker (blanco exterior + negro grueso + sombra) -->
       <div id="brand-logo-trigger" onclick="handleLogoTap()"
         class="relative cursor-pointer select-none active:scale-[0.99] transition py-1">
-        <!-- SVG con doble contorno real para legibilidad perfecta en cualquier pantalla -->
-        <svg viewBox="0 0 680 155" class="w-full max-w-[440px] mx-auto overflow-visible drop-shadow-[0_6px_14px_rgba(255,0,127,0.35)]" role="img" aria-label="Mamá China">
+        <svg viewBox="0 0 700 165" class="w-full max-w-[460px] mx-auto overflow-visible drop-shadow-[0_8px_18px_rgba(255,0,127,0.45)]" role="img" aria-label="Mamá China">
           <defs>
             <linearGradient id="chichaLogoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#FFE600"/>
-              <stop offset="50%" stop-color="#FF6B00"/>
+              <stop offset="0%" stop-color="#FFD400"/>
+              <stop offset="50%" stop-color="#FF5E00"/>
               <stop offset="100%" stop-color="#FF007F"/>
             </linearGradient>
           </defs>
-          <!-- Destellos decorativos alrededor del logo -->
-          <path d="M44 26 L48 38 L60 42 L48 46 L44 58 L40 46 L28 42 L40 38 Z" fill="#FFE600"/>
-          <path d="M636 22 L640 34 L652 38 L640 42 L636 54 L632 42 L620 38 L632 34 Z" fill="#FF6B00"/>
-          <circle cx="88" cy="24" r="4" fill="#FF007F"/>
-          <circle cx="595" cy="126" r="4.5" fill="#58E600"/>
-          <path d="M100 18 Q135 6 168 18" stroke="#FF6B00" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <path d="M512 18 Q545 6 580 18" stroke="#FF007F" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <!-- Destellos y chispas de spray alrededor del logo -->
+          <path d="M40 24 L45 38 L59 43 L45 48 L40 62 L35 48 L21 43 L35 38 Z" fill="#FFD400"/>
+          <path d="M660 22 L665 36 L679 41 L665 46 L660 60 L655 46 L641 41 L655 36 Z" fill="#00E5FF"/>
+          <circle cx="88" cy="22" r="5" fill="#FF007F"/>
+          <circle cx="612" cy="134" r="5" fill="#39FF14"/>
+          <path d="M96 16 Q135 2 174 16" stroke="#FF5E00" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M526 16 Q565 2 604 16" stroke="#FF007F" stroke-width="4.5" stroke-linecap="round" fill="none"/>
 
-          <!-- Capa 1: Contorno exterior blanco brillante tipo sticker -->
-          <text x="340" y="116" text-anchor="middle" font-family="'Lobster', cursive" font-size="112"
-            stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+          <!-- Capa 1: Sombra proyectada 3D -->
+          <text x="354" y="126" text-anchor="middle" font-family="'Pacifico', cursive" font-size="104"
+            fill="#000000" opacity="0.85">
             Mamá China
           </text>
-          <!-- Capa 2: Contorno interior negro grueso -->
-          <text x="340" y="116" text-anchor="middle" font-family="'Lobster', cursive" font-size="112"
-            stroke="#070709" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="#070709">
+          <!-- Capa 2: Borde exterior blanco sticker -->
+          <text x="350" y="120" text-anchor="middle" font-family="'Pacifico', cursive" font-size="104"
+            stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
             Mamá China
           </text>
-          <!-- Capa 3: Relleno degradado chicha vibrante -->
-          <text x="340" y="116" text-anchor="middle" font-family="'Lobster', cursive" font-size="112"
+          <!-- Capa 3: Contorno negro grueso -->
+          <text x="350" y="120" text-anchor="middle" font-family="'Pacifico', cursive" font-size="104"
+            stroke="#060609" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" fill="#060609">
+            Mamá China
+          </text>
+          <!-- Capa 4: Relleno degradado amarillo-naranja-fucsia -->
+          <text x="350" y="120" text-anchor="middle" font-family="'Pacifico', cursive" font-size="104"
             fill="url(#chichaLogoGrad)">
             Mamá China
           </text>
         </svg>
       </div>
 
-      <!-- Cinta / Listón Verde Neón 3D -->
-      <div class="relative inline-block -mt-2 mb-1.5">
+      <!-- Cinta / Listón 3D Verde Neón -->
+      <div class="relative inline-block -mt-1 mb-2">
         <div class="ribbon-chicha border-2 border-white rounded-full px-6 py-1.5 transform -rotate-1">
-          <p class="font-chicha-title text-sm sm:text-base tracking-wider text-white uppercase drop-shadow-[0_2px_0_#0A3800]">
+          <p class="font-chicha-title text-base sm:text-lg text-white uppercase drop-shadow-[0_2px_0_#072E00]">
             PARRILLAS &amp; BROASTER
           </p>
         </div>
       </div>
 
-      <!-- Subtítulo Amarillo con filetes curvos -->
-      <div class="flex items-center justify-center gap-2.5 mt-1">
-        <span class="h-[2px] w-8 bg-gradient-to-r from-transparent to-[#FF007F] rounded-full"></span>
-        <p class="font-chicha-title text-xs sm:text-sm tracking-[0.22em] text-[#FFE600] uppercase">
-          CARTA MENÚ
+      <!-- Tag Grafiti CARTA MENÚ -->
+      <div class="flex items-center justify-center gap-2.5 mt-0.5">
+        <span class="h-[2px] w-9 bg-gradient-to-r from-transparent to-[#ff007f] rounded-full"></span>
+        <p class="font-graffiti-tag text-sm sm:text-base tracking-widest text-[#ffd400] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+          ★ CARTA MENÚ ★
         </p>
-        <span class="h-[2px] w-8 bg-gradient-to-l from-transparent to-[#FF007F] rounded-full"></span>
+        <span class="h-[2px] w-9 bg-gradient-to-l from-transparent to-[#00e5ff] rounded-full"></span>
       </div>
     </header>
 
-    <!-- BARRA SUPERIOR ADHESIVA (STICKY): BUSCADOR + PÍLDORAS DESLIZABLES -->
-    <div class="sticky top-0 z-30 bg-[#070709]/95 backdrop-blur-md border-y border-white/10 shadow-[0_8px_20px_rgba(0,0,0,0.85)]">
+    <!-- BARRA SUPERIOR ADHESIVA (STICKY): BUSCADOR URBANO + FILTRO RÁPIDO -->
+    <div class="sticky top-0 z-30 bg-[#060609]/92 backdrop-blur-md border-y border-white/15 shadow-[0_10px_25px_rgba(0,0,0,0.9)]">
       <div class="max-w-2xl mx-auto px-3 pt-2.5 pb-2.5 space-y-2">
-        <!-- Buscador rápido -->
+        <!-- Buscador rápido estilo urbano -->
         <div class="relative">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#FFE600] text-sm">🔍</span>
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#ffd400] text-sm">🔍</span>
           <input
             type="search"
             id="menu-search"
             oninput="handleSearch(this.value)"
-            placeholder="Buscar combo, salchipapa, parrilla, bebida..."
-            class="w-full bg-[#13131A] text-white placeholder-neutral-400 text-sm font-bold rounded-full pl-9 pr-9 py-2 border border-white/15 focus:outline-none focus:border-[#FF007F] focus:ring-1 focus:ring-[#FF007F]"
+            placeholder="Buscar combo, salchipapa, parrilla, broaster, bebida..."
+            class="w-full bg-[#111119] text-white placeholder-neutral-400 text-sm font-semibold rounded-full pl-9 pr-9 py-2 border border-white/20 focus:outline-none focus:border-[#ff007f] focus:ring-1 focus:ring-[#ff007f]"
           />
           <button
             id="btn-clear-search"
             onclick="clearSearch()"
-            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#FFE600] font-black text-sm"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#ffd400] font-black text-sm"
             aria-label="Limpiar búsqueda"
           >✕</button>
         </div>
 
-        <!-- Píldoras deslizables para saltar a cada sección -->
+        <!-- Píldoras de filtro rápido (Todas + Categorías) -->
         <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           <!-- Renderizado por JS -->
         </div>
       </div>
     </div>
 
-    <!-- CONTENIDO PRINCIPAL: SECCIONES ENMARCADAS CON BORDES NEÓN ESTILO CARTEL CHICHA -->
-    <main class="relative z-10 flex-1 max-w-2xl w-full mx-auto px-3 pt-5 pb-10 space-y-7">
-      <div id="sections-container" class="space-y-7">
+    <!-- CONTENIDO PRINCIPAL: TARJETAS SEMITRANSPARENTES CON BORDES NEÓN Y VOLUTAS CHICHA -->
+    <main class="flex-1 max-w-2xl w-full mx-auto px-3 pt-6 pb-10 space-y-8">
+      <div id="sections-container" class="space-y-8">
         <!-- Renderizado por JS -->
       </div>
 
       <!-- Estado vacío de búsqueda -->
-      <div id="menu-empty" class="hidden bg-[#101016] rounded-3xl p-8 text-center border-2 border-[#FF007F] shadow-[0_0_20px_rgba(255,0,127,0.2)]">
+      <div id="menu-empty" class="hidden chicha-card-glass rounded-3xl p-8 text-center border-2 border-[#ff007f] shadow-[0_0_24px_rgba(255,0,127,0.3)]">
         <p class="text-3xl mb-2">🍽️</p>
         <p class="font-black text-white text-base">No encontramos ese plato</p>
-        <p class="text-xs text-neutral-400 mt-1">Prueba buscando otro nombre o explora las categorías arriba.</p>
-        <button onclick="clearSearch()" class="mt-4 bg-[#FF007F] text-white text-xs font-black px-5 py-2.5 rounded-full shadow">
+        <p class="text-xs text-neutral-300 mt-1">Prueba buscando otro nombre o toca "Todas" arriba.</p>
+        <button onclick="resetFilterAndSearch()" class="mt-4 bg-[#ff007f] text-white text-xs font-black px-5 py-2.5 rounded-full shadow">
           Ver toda la carta
         </button>
       </div>
     </main>
 
     <!-- PIE DE PÁGINA DISCRETO -->
-    <footer class="relative z-10 pb-8 pt-2 px-3 text-center">
-      <div class="inline-block bg-[#111118] border border-white/15 rounded-2xl px-4 py-3 max-w-md mx-auto">
-        <p class="text-xs sm:text-sm font-bold text-neutral-200">
+    <footer class="pb-8 pt-2 px-3 text-center">
+      <div class="inline-block chicha-card-glass border border-white/20 rounded-2xl px-4 py-3 max-w-md mx-auto shadow-lg">
+        <p class="text-xs sm:text-sm font-bold text-neutral-100">
           Escanea, elige tu plato y nuestro mozo tomará tu orden en mesa
         </p>
-        <p class="text-[11px] font-extrabold text-[#FFE600] mt-1 tracking-wide">
+        <p class="font-graffiti-tag text-xs text-[#ffd400] mt-1 tracking-wider">
           Mamá China • Parrillas &amp; Broaster
         </p>
       </div>
@@ -233,14 +333,14 @@
   </div>
 
   <!-- ===================================================================
-       2. VISTA ADMIN OCULTA (?admin=1 o 5 toques al logo "MAMÁ CHINA", PIN 1234)
+       2. VISTA ADMIN OCULTA (?admin=1 o 5 toques al logo "Mamá China", PIN 1234)
   =================================================================== -->
-  <div id="view-admin" class="hidden flex-1 bg-neutral-100 text-neutral-900 min-h-screen pb-12">
+  <div id="view-admin" class="hidden flex-1 bg-neutral-100 text-neutral-900 min-h-screen pb-12 relative z-20">
 
-    <header class="bg-[#070709] text-white px-4 py-3 shadow-md sticky top-0 z-40 border-b-2 border-[#FF007F] no-print">
+    <header class="bg-[#060609] text-white px-4 py-3 shadow-md sticky top-0 z-40 border-b-2 border-[#ff007f] no-print">
       <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
-          <span class="bg-[#FF007F] text-white font-black text-xs px-2.5 py-1 rounded-lg">ADMIN</span>
+          <span class="bg-[#ff007f] text-white font-black text-xs px-2.5 py-1 rounded-lg">ADMIN</span>
           <h2 class="font-black text-base sm:text-lg tracking-tight">Mamá China · Control QR (13 Mesas)</h2>
         </div>
         <button onclick="exitAdmin()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
@@ -274,11 +374,11 @@
         <div class="bg-white rounded-2xl p-5 shadow-xs border border-neutral-200 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p class="text-xs font-bold text-neutral-500 uppercase tracking-wide">Total General de Escaneos</p>
-            <p id="kpi-total" class="text-4xl font-black text-[#FF007F] mt-1">0</p>
+            <p id="kpi-total" class="text-4xl font-black text-[#ff007f] mt-1">0</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="loadAndRenderStats()"
-              class="bg-[#070709] hover:bg-neutral-800 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+              class="bg-[#060609] hover:bg-neutral-800 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
               ↻ Actualizar
             </button>
             <button onclick="exportStatsCSV()"
@@ -287,7 +387,7 @@
             </button>
             <button onclick="openResetModal()"
               class="bg-red-100 hover:bg-red-200 text-red-700 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
-              ↺ Reiniciar Local
+              ↺ Reiniciar Demo
             </button>
           </div>
         </div>
@@ -316,7 +416,7 @@
       </section>
 
       <!-- ===============================================================
-           PANEL 2: GENERADOR DE LOS 13 CÓDIGOS QR (ESTÉTICA NEGRA/CHICHA)
+           PANEL 2: GENERADOR DE LOS 13 CÓDIGOS QR (ESTILO GRAFITI CHICHA)
       =============================================================== -->
       <section id="admin-tab-qrs" class="hidden space-y-5">
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-neutral-200 no-print">
@@ -331,10 +431,10 @@
               id="base-url-input"
               value="https://bengaelpalomino-beep.github.io/Mamachina/"
               placeholder="https://bengaelpalomino-beep.github.io/Mamachina/"
-              class="flex-1 border border-neutral-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#FF007F]"
+              class="flex-1 border border-neutral-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#ff007f]"
             />
             <button onclick="generateAllQRs()"
-              class="bg-[#070709] hover:bg-neutral-800 text-white font-extrabold text-sm px-5 py-2.5 rounded-xl transition">
+              class="bg-[#060609] hover:bg-neutral-800 text-white font-extrabold text-sm px-5 py-2.5 rounded-xl transition">
               Generar 13 QRs
             </button>
           </div>
@@ -344,7 +444,7 @@
               Descarga cada tarjeta en PNG individual o imprime las 13 listas para recortar y plastificar.
             </p>
             <button onclick="window.print()"
-              class="bg-[#FF007F] hover:bg-pink-600 text-white font-black text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+              class="bg-[#ff007f] hover:bg-pink-600 text-white font-black text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
               <span>🖨️</span>
               <span>Imprimir / Guardar PDF (13 mesas)</span>
             </button>
@@ -363,8 +463,8 @@
        MODAL 1: ACCESO PIN PARA ADMIN
   =================================================================== -->
   <div id="modal-pin" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 no-print">
-    <div class="bg-[#121218] border-2 border-[#FF007F] w-full max-w-xs rounded-2xl p-5 shadow-2xl text-center text-white">
-      <div class="w-12 h-12 rounded-2xl bg-[#FF007F] text-white font-black text-2xl flex items-center justify-center mx-auto mb-3">
+    <div class="bg-[#101018] border-2 border-[#ff007f] w-full max-w-xs rounded-2xl p-5 shadow-2xl text-center text-white">
+      <div class="w-12 h-12 rounded-2xl bg-[#ff007f] text-white font-black text-2xl flex items-center justify-center mx-auto mb-3">
         🔒
       </div>
       <h3 class="text-lg font-black">Panel Administrador</h3>
@@ -376,22 +476,22 @@
         maxlength="10"
         placeholder="PIN"
         onkeydown="if(event.key==='Enter') verifyPin()"
-        class="w-full text-center tracking-[0.35em] text-xl font-black bg-[#070709] text-[#FFE600] border-2 border-white/20 rounded-xl py-2.5 px-3 focus:outline-none focus:border-[#FF007F] mb-3"
+        class="w-full text-center tracking-[0.35em] text-xl font-black bg-[#060609] text-[#ffd400] border-2 border-white/20 rounded-xl py-2.5 px-3 focus:outline-none focus:border-[#ff007f] mb-3"
       />
-      <p id="pin-error" class="hidden text-xs font-bold text-[#FF007F] mb-3">PIN incorrecto.</p>
+      <p id="pin-error" class="hidden text-xs font-bold text-[#ff007f] mb-3">PIN incorrecto.</p>
       <div class="flex gap-2">
         <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-white/10 font-bold text-neutral-300 text-sm">Cancelar</button>
-        <button onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl bg-[#FF007F] font-extrabold text-white text-sm">Entrar</button>
+        <button onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl bg-[#ff007f] font-extrabold text-white text-sm">Entrar</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================
-       MODAL 2: CONFIRMAR REINICIO DE CONTEO LOCAL
+       MODAL 2: CONFIRMAR REINICIO DE CONTEO DEMO
   =================================================================== -->
   <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 no-print">
     <div class="bg-white text-neutral-900 w-full max-w-xs rounded-2xl p-5 shadow-2xl text-center">
-      <h3 class="text-base font-black mb-1.5">¿Reiniciar conteo local?</h3>
+      <h3 class="text-base font-black mb-1.5">¿Reiniciar conteo demo?</h3>
       <p class="text-xs text-neutral-600 mb-4">Se pondrán en cero los escaneos guardados localmente en este navegador.</p>
       <div class="flex gap-2">
         <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-neutral-100 font-bold text-neutral-700 text-sm">Cancelar</button>
@@ -409,10 +509,10 @@
     //    Tabla en Supabase: "escaneos_qr" (columnas: id, mesa, created_at)
     // ===================================================================
     const CONFIG = {
-      SUPABASE_URL: "",      // Ej: "https://tuproyecto.supabase.co"
-      SUPABASE_ANON_KEY: "", // Ej: "eyJhbGciOiJIUzI1NiIsInR5cCI6..."
-      ADMIN_PIN: "1234",
-      DEFAULT_BASE_URL: "https://bengaelpalomino-beep.github.io/Mamachina/"
+      SUPABASE_URL: '',
+      SUPABASE_ANON_KEY: '',
+      ADMIN_PIN: '1234',
+      DEFAULT_BASE_URL: 'https://bengaelpalomino-beep.github.io/Mamachina/'
     };
 
     const TOTAL_MESAS = 13;
@@ -420,7 +520,7 @@
     const COOLDOWN_MS = 5 * 60 * 1000; // 5 minutos anti-recarga por sesión
 
     // ===================================================================
-    // 2. CATÁLOGO EXACTO DE 'MAMÁ CHINA' CON COLORES NEÓN CHICHA
+    // 2. CATÁLOGO Y PRECIOS EXACTOS DE 'MAMÁ CHINA' (ESTILO CHICHA NEÓN)
     // ===================================================================
     const MENU_SECTIONS = [
       {
@@ -428,15 +528,15 @@
         pill: 'Combos',
         title: 'COMBOS',
         note: '',
-        borderColor: '#FF007F',
-        badgeBg: '#FF007F',
-        badgeText: '#FFFFFF',
+        borderColor: '#ff007f',
+        badgeBg: '#ff007f',
+        badgeText: '#ffffff',
         art: 'parrilla',
         items: [
-          { nombre: 'COMBO 1', desc: 'Pechuga a la parrilla + 1 palito de anticucho + papas fritas + arroz + ensalada', precio: 20.00 },
-          { nombre: 'COMBO 2', desc: 'Chuleta o mollejita a la parrilla + 1 palito de anticucho + 1 chorizo artesanal + papas fritas + arroz + ensalada', precio: 24.00 },
-          { nombre: 'COMBO 3', desc: 'Pierna deshuesada + mollejitas + 1 palito de anticucho + chorizo artesanal + papas fritas + arroz + ensalada', precio: 28.00 },
-          { nombre: 'COMBO 4', desc: 'Churrasco o anticucho + rachi + chorizo artesanal + 1 hotdog + papas fritas + arroz + ensalada', precio: 33.00 }
+          { nombre: 'Combo 1', desc: 'Pechuga a la parrilla + 1 palito de anticucho + papas fritas + arroz + ensalada', precio: 20.00 },
+          { nombre: 'Combo 2', desc: 'Chuleta o Mollejita a la parrilla + 1 palito de anticucho + 1 chorizo artesanal + papas fritas + arroz + ensalada', precio: 24.00 },
+          { nombre: 'Combo 3', desc: 'Pierna deshuesada + mollejitas + 1 palito de anticucho + chorizo artesanal + papas fritas + arroz + ensalada', precio: 28.00 },
+          { nombre: 'Combo 4', desc: 'Churrasco o Anticucho + rachi + chorizo artesanal + 1 hotdog + papas fritas + arroz + ensalada', precio: 33.00 }
         ]
       },
       {
@@ -444,37 +544,37 @@
         pill: 'Salchipapas',
         title: 'SALCHIPAPAS',
         note: '',
-        borderColor: '#FF6B00',
-        badgeBg: '#FF6B00',
-        badgeText: '#FFFFFF',
+        borderColor: '#ff5e00',
+        badgeBg: '#ff5e00',
+        badgeText: '#ffffff',
         art: 'salchipapa',
         items: [
-          { nombre: 'CLÁSICA', desc: 'Hotdog ahumado + papas', precio: 9.00 },
-          { nombre: 'ESPECIAL', desc: 'Hotdog ahumado + huevo + papas', precio: 10.00 },
-          { nombre: 'CHORIPAPAS', desc: 'Chorizo parrillero + papas', precio: 11.00 },
-          { nombre: 'POBRE', desc: 'Hotdog ahumado + huevo + plátano + papas', precio: 12.00 },
-          { nombre: 'SALCHICUCHO', desc: 'Hotdog ahumado + trozos de anticucho de res + papas', precio: 13.00 },
-          { nombre: 'MAMACHINA', desc: 'Hotdog ahumado + huevo + plátano + carne de hamburguesa + papas', precio: 16.00 },
-          { nombre: 'CHINA POWER', desc: 'Hotdog ahumado + huevo + plátano + carne de hamburguesa + alita broaster + papas', precio: 22.00 }
+          { nombre: 'Clásica', desc: 'Hotdog ahumado + papas', precio: 9.00 },
+          { nombre: 'Especial', desc: 'Hotdog ahumado + huevo + papas', precio: 10.00 },
+          { nombre: 'Choripapas', desc: 'Chorizo parrillero + papas', precio: 11.00 },
+          { nombre: 'Pobre', desc: 'Hotdog ahumado + huevo + plátano + papas', precio: 12.00 },
+          { nombre: 'Salchicucho', desc: 'Hotdog ahumado + trozos de anticucho de res + papas', precio: 13.00 },
+          { nombre: 'Mamachina', desc: 'Hotdog ahumado + huevo + plátano + carne de hamburguesa + papas', precio: 16.00 },
+          { nombre: 'China Power', desc: 'Hotdog ahumado + huevo + plátano + carne de hamburguesa + alita broaster + papas', precio: 22.00 }
         ]
       },
       {
-        id: 'parrillas',
-        pill: 'Parrillas',
-        title: 'PARRILLAS',
+        id: 'parrilla',
+        pill: 'Parrilla',
+        title: 'PARRILLA',
         note: 'Incluye papas fritas + arroz + ensalada',
-        borderColor: '#FF1E56',
-        badgeBg: '#FF1E56',
-        badgeText: '#FFFFFF',
+        borderColor: '#ffd400',
+        badgeBg: '#ffd400',
+        badgeText: '#060609',
         art: 'parrilla',
         items: [
-          { nombre: 'MOLLEJITA', desc: 'A la parrilla + papas fritas + arroz + ensalada', precio: 15.00 },
-          { nombre: 'DESHUESADA', desc: 'Pierna deshuesada + papas fritas + arroz + ensalada', precio: 15.00 },
-          { nombre: 'PECHUGA', desc: 'Pechuga a la parrilla + papas fritas + arroz + ensalada', precio: 15.00 },
-          { nombre: 'CHULETA', desc: 'Chuleta a la parrilla + papas fritas + arroz + ensalada', precio: 15.00 },
-          { nombre: 'ANTICUCHO', desc: 'Anticucho de res + papas fritas + arroz + ensalada', precio: 18.00 },
-          { nombre: 'CHURRASCO', desc: 'Churrasco a la parrilla + papas fritas + arroz + ensalada', precio: 18.00 },
-          { nombre: 'RACHI', desc: 'Rachi a la parrilla + papas fritas + arroz + ensalada', precio: 18.00 }
+          { nombre: 'Mollejita', desc: 'A la parrilla + papas fritas + arroz + ensalada', precio: 15.00 },
+          { nombre: 'Deshuesada', desc: 'Pierna deshuesada + papas fritas + arroz + ensalada', precio: 15.00 },
+          { nombre: 'Pechuga', desc: 'Pechuga a la parrilla + papas fritas + arroz + ensalada', precio: 15.00 },
+          { nombre: 'Chuleta', desc: 'Chuleta a la parrilla + papas fritas + arroz + ensalada', precio: 15.00 },
+          { nombre: 'Anticucho', desc: 'Anticucho de res + papas fritas + arroz + ensalada', precio: 18.00 },
+          { nombre: 'Churrasco', desc: 'Churrasco a la parrilla + papas fritas + arroz + ensalada', precio: 18.00 },
+          { nombre: 'Rachi', desc: 'Rachi a la parrilla + papas fritas + arroz + ensalada', precio: 18.00 }
         ]
       },
       {
@@ -482,16 +582,16 @@
         pill: 'Broaster',
         title: 'BROASTER & ALITAS',
         note: 'Broaster incluye papas fritas + arroz + ensalada',
-        borderColor: '#FFE600',
-        badgeBg: '#FFE600',
-        badgeText: '#070709',
+        borderColor: '#39ff14',
+        badgeBg: '#39ff14',
+        badgeText: '#060609',
         art: 'broaster',
         items: [
-          { nombre: 'ALA BROASTER', desc: 'Pollo broaster crocante + papas fritas + arroz + ensalada', precio: 11.00 },
-          { nombre: 'PIERNA BROASTER', desc: 'Pollo broaster crocante + papas fritas + arroz + ensalada', precio: 11.00 },
-          { nombre: 'MUSLO BROASTER', desc: 'Pollo broaster crocante + papas fritas + arroz + ensalada', precio: 11.00 },
-          { nombre: 'PECHO BROASTER', desc: 'Pollo broaster crocante + papas fritas + arroz + ensalada', precio: 12.00 },
-          { nombre: 'ALITAS ACEVICHADAS', desc: 'Crujientes alitas bañadas en salsa acevichada de la casa', precio: 18.00 }
+          { nombre: 'Ala', desc: 'Pollo broaster crocante + papas fritas + arroz + ensalada', precio: 9.00 },
+          { nombre: 'Pierna', desc: 'Pollo broaster crocante + papas fritas + arroz + ensalada', precio: 10.00 },
+          { nombre: 'Muslo', desc: 'Pollo broaster crocante + papas fritas + arroz + ensalada', precio: 11.00 },
+          { nombre: 'Pecho', desc: 'Pollo broaster crocante + papas fritas + arroz + ensalada', precio: 12.00 },
+          { nombre: 'Alitas Acevichadas', desc: 'Crujientes alitas bañadas en salsa acevichada de la casa', precio: 18.00 }
         ]
       },
       {
@@ -499,17 +599,17 @@
         pill: 'Hamburguesas',
         title: 'HAMBURGUESAS',
         note: '',
-        borderColor: '#4DE800',
-        badgeBg: '#4DE800',
-        badgeText: '#070709',
+        borderColor: '#00e5ff',
+        badgeBg: '#00e5ff',
+        badgeText: '#060609',
         art: 'hamburguesa',
         items: [
-          { nombre: 'CLÁSICA', desc: 'Hamburguesa artesanal + papas + ensalada', precio: 8.00 },
-          { nombre: 'AMERICANA', desc: 'Hamburguesa artesanal + queso + papas + ensalada', precio: 9.00 },
-          { nombre: 'ROYAL', desc: 'Hamburguesa artesanal + queso + jamón + huevo + papas + ensalada', precio: 10.00 },
-          { nombre: 'POBRE', desc: 'Hamburguesa artesanal + queso + jamón + huevo + plátano + papas + ensalada', precio: 11.00 },
-          { nombre: 'BURGUER CRISPI', desc: 'Pollo broaster crujiente + papas + ensalada', precio: 11.00 },
-          { nombre: 'CHINABURGUER', desc: 'Hamburguesa artesanal + queso + jamón + huevo + tocino + papas + ensalada', precio: 12.00 }
+          { nombre: 'Clásica', desc: 'Hamburguesa artesanal + papas + ensalada', precio: 8.00 },
+          { nombre: 'Americana', desc: 'Hamburguesa artesanal + queso + papas + ensalada', precio: 9.00 },
+          { nombre: 'Royal', desc: 'Hamburguesa artesanal + queso + jamón + huevo + papas + ensalada', precio: 10.00 },
+          { nombre: 'Pobre', desc: 'Hamburguesa artesanal + queso + jamón + huevo + plátano + papas + ensalada', precio: 11.00 },
+          { nombre: 'Burguer Crispi', desc: 'Pollo broaster crujiente + papas + ensalada', precio: 11.00 },
+          { nombre: 'Chinaburguer', desc: 'Hamburguesa artesanal + queso + jamón + huevo + tocino + papas + ensalada', precio: 12.00 }
         ]
       },
       {
@@ -517,63 +617,53 @@
         pill: 'Adicionales',
         title: 'ADICIONALES',
         note: '',
-        borderColor: '#00D4FF',
-        badgeBg: '#00D4FF',
-        badgeText: '#070709',
+        borderColor: '#ff5e00',
+        badgeBg: '#ff5e00',
+        badgeText: '#ffffff',
         art: 'salchipapa',
         items: [
-          { nombre: 'HOTDOG', desc: 'Porción adicional de hotdog ahumado', precio: 3.00 },
-          { nombre: 'ARROZ', desc: 'Porción adicional de arroz', precio: 4.00 },
-          { nombre: 'CHORIZO', desc: 'Chorizo artesanal a la parrilla', precio: 5.00 },
-          { nombre: 'ANTICUCHO', desc: '1 palito adicional de anticucho', precio: 5.00 },
-          { nombre: 'PAPAS FRITAS', desc: 'Porción adicional de papas fritas', precio: 8.00 }
+          { nombre: 'Hotdog', desc: 'Porción adicional de hotdog ahumado', precio: 3.00 },
+          { nombre: 'Arroz', desc: 'Porción adicional de arroz blanco', precio: 4.00 },
+          { nombre: 'Chorizo', desc: 'Chorizo artesanal a la parrilla', precio: 5.00 },
+          { nombre: 'Anticucho', desc: '1 palito adicional de anticucho de res', precio: 5.00 },
+          { nombre: 'Papas', desc: 'Porción adicional de papas fritas', precio: 8.00 },
+          { nombre: 'Huevo', desc: 'Huevo frito adicional', precio: 1.50 }
         ]
       },
       {
         id: 'bebidas',
         pill: 'Bebidas',
-        title: 'BEBIDAS, GASEOSAS Y CERVEZAS',
+        title: 'BEBIDAS & GASEOSAS',
         note: '',
-        borderColor: '#B537F2',
-        badgeBg: '#B537F2',
-        badgeText: '#FFFFFF',
+        borderColor: '#ff007f',
+        badgeBg: '#ff007f',
+        badgeText: '#ffffff',
         art: 'bebidas',
         groups: [
           {
-            subtitle: 'Infusiones y Calientes',
+            subtitle: 'Infusiones y Refrescos',
             items: [
-              { nombre: 'Té', desc: 'Infusión caliente', precio: 2.00 },
-              { nombre: 'Anís', desc: 'Infusión caliente', precio: 2.00 },
-              { nombre: 'Manzanilla', desc: 'Infusión caliente', precio: 2.00 },
-              { nombre: 'Café', desc: 'Taza caliente', precio: 2.50 }
-            ]
-          },
-          {
-            subtitle: 'Jarras y Refrescos',
-            items: [
-              { nombre: 'Chicha Morada', desc: 'Jarra refrescante', precio: 9.00 },
-              { nombre: 'Maracuyá', desc: 'Jarra refrescante', precio: 9.00 },
+              { nombre: 'Infusiones (Té / Anís / Manzanilla / Café)', desc: 'Bebida caliente al gusto', precio: 2.00 },
+              { nombre: 'Chicha Morada / Maracuyá', desc: 'Jarra refrescante', precio: 4.00 },
               { nombre: 'Limonada', desc: 'Jarra fresca al momento', precio: 10.00 },
-              { nombre: 'Vino', desc: 'Porción / copa de la casa', precio: 14.00 }
+              { nombre: 'Vino', desc: 'Copa / porción de vino de la casa', precio: 14.00 }
             ]
           },
           {
-            subtitle: 'Gaseosas (Inka Cola / Coca Cola)',
+            subtitle: 'Gaseosa Inka Cola / Coca Cola',
             items: [
               { nombre: 'Personal', desc: 'Inka Cola / Coca Cola', precio: 3.50 },
               { nombre: 'Gordita', desc: 'Inka Cola / Coca Cola', precio: 5.00 },
               { nombre: '1 Litro', desc: 'Inka Cola / Coca Cola', precio: 6.00 },
-              { nombre: '1 1/2 Litro', desc: 'Inka Cola / Coca Cola', precio: 9.00 },
-              { nombre: '2 Litros', desc: 'Inka Cola / Coca Cola', precio: 11.00 },
-              { nombre: '3 Litros', desc: 'Inka Cola / Coca Cola', precio: 14.00 }
+              { nombre: '1 ½ Litro', desc: 'Inka Cola / Coca Cola', precio: 7.00 },
+              { nombre: '2 Litros', desc: 'Inka Cola / Coca Cola', precio: 9.00 },
+              { nombre: '3 Litros', desc: 'Inka Cola / Coca Cola', precio: 12.00 }
             ]
           },
           {
             subtitle: 'Cervezas',
             items: [
-              { nombre: 'Pilsen', desc: 'Botella bien helada', precio: 9.00 },
-              { nombre: 'Negra', desc: 'Botella bien helada', precio: 10.00 },
-              { nombre: 'Trigo', desc: 'Botella bien helada', precio: 10.00 }
+              { nombre: 'Cervezas (Pilsen / Negra / Trigo)', desc: 'Botella bien helada a elección', precio: 10.00 }
             ]
           }
         ]
@@ -581,46 +671,46 @@
     ];
 
     // ===================================================================
-    // 3. ILUSTRACIONES SVG MINIMALISTAS ESTILO NEÓN POR CATEGORÍA
+    // 3. ILUSTRACIONES SVG NEÓN POR CATEGORÍA
     // ===================================================================
     function getCategorySVG(art) {
       const icons = {
         parrilla: `
           <svg viewBox="0 0 64 56" class="w-11 h-10 shrink-0" fill="none">
-            <path d="M22 12 Q25 6 22 2 M32 11 Q35 5 32 1 M42 12 Q45 6 42 2" stroke="#FFE600" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M12 22 H52 C52 34, 43 40, 32 40 C21 40, 12 34, 12 22 Z" fill="#FF007F" stroke="#FFFFFF" stroke-width="2.2"/>
-            <path d="M10 22 H54" stroke="#FFE600" stroke-width="3" stroke-linecap="round"/>
-            <path d="M22 39 L16 53 M42 39 L48 53 M19 47 H45" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 12 Q25 6 22 2 M32 11 Q35 5 32 1 M42 12 Q45 6 42 2" stroke="#ffd400" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M12 22 H52 C52 34, 43 40, 32 40 C21 40, 12 34, 12 22 Z" fill="#ff007f" stroke="#ffffff" stroke-width="2.2"/>
+            <path d="M10 22 H54" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/>
+            <path d="M22 39 L16 53 M42 39 L48 53 M19 47 H45" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
           </svg>`,
         salchipapa: `
           <svg viewBox="0 0 64 56" class="w-11 h-10 shrink-0" fill="none">
-            <polygon points="14,32 50,32 45,50 19,50" fill="#FF6B00" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
-            <rect x="20" y="14" width="5" height="18" rx="2" fill="#FFE600" transform="rotate(-12 22 23)"/>
-            <rect x="29" y="11" width="5" height="21" rx="2" fill="#FFE600"/>
-            <rect x="38" y="14" width="5" height="18" rx="2" fill="#FFE600" transform="rotate(12 40 23)"/>
-            <circle cx="25" cy="28" r="4.5" fill="#FF007F" stroke="#FFFFFF" stroke-width="1.5"/>
-            <circle cx="38" cy="27" r="4.5" fill="#FF007F" stroke="#FFFFFF" stroke-width="1.5"/>
+            <polygon points="14,32 50,32 45,50 19,50" fill="#ff5e00" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="20" y="14" width="5" height="18" rx="2" fill="#ffd400" transform="rotate(-12 22 23)"/>
+            <rect x="29" y="11" width="5" height="21" rx="2" fill="#ffd400"/>
+            <rect x="38" y="14" width="5" height="18" rx="2" fill="#ffd400" transform="rotate(12 40 23)"/>
+            <circle cx="25" cy="28" r="4.5" fill="#ff007f" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="38" cy="27" r="4.5" fill="#ff007f" stroke="#ffffff" stroke-width="1.5"/>
           </svg>`,
         broaster: `
           <svg viewBox="0 0 64 56" class="w-11 h-10 shrink-0" fill="none">
-            <path d="M14 34 C12 20, 28 12, 38 20 C46 26, 44 38, 32 41 C22 44, 16 41, 14 34 Z" fill="#FF6B00" stroke="#FFFFFF" stroke-width="2.2"/>
-            <path d="M40 31 L52 37" stroke="#FFE600" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="54" cy="35" r="3" fill="#FFE600"/>
-            <circle cx="52" cy="40" r="3" fill="#FFE600"/>
-            <path d="M22 10 Q25 5 22 2 M32 9 Q35 4 32 1" stroke="#4DE800" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M14 34 C12 20, 28 12, 38 20 C46 26, 44 38, 32 41 C22 44, 16 41, 14 34 Z" fill="#ff5e00" stroke="#ffffff" stroke-width="2.2"/>
+            <path d="M40 31 L52 37" stroke="#ffd400" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="54" cy="35" r="3" fill="#ffd400"/>
+            <circle cx="52" cy="40" r="3" fill="#ffd400"/>
+            <path d="M22 10 Q25 5 22 2 M32 9 Q35 4 32 1" stroke="#39ff14" stroke-width="2.2" stroke-linecap="round"/>
           </svg>`,
         hamburguesa: `
           <svg viewBox="0 0 64 56" class="w-11 h-10 shrink-0" fill="none">
-            <path d="M12 24 C12 10, 52 10, 52 24 Z" fill="#FF6B00" stroke="#FFFFFF" stroke-width="2"/>
-            <path d="M10 29 Q20 25 32 29 T54 29" stroke="#4DE800" stroke-width="3.5" stroke-linecap="round"/>
-            <rect x="12" y="33" width="40" height="7" rx="3.5" fill="#FF007F" stroke="#FFFFFF" stroke-width="1.5"/>
-            <path d="M13 43 H51 C51 49, 13 49, 13 43 Z" fill="#FFE600" stroke="#FFFFFF" stroke-width="1.8"/>
+            <path d="M12 24 C12 10, 52 10, 52 24 Z" fill="#ff5e00" stroke="#ffffff" stroke-width="2"/>
+            <path d="M10 29 Q20 25 32 29 T54 29" stroke="#39ff14" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="12" y="33" width="40" height="7" rx="3.5" fill="#ff007f" stroke="#ffffff" stroke-width="1.5"/>
+            <path d="M13 43 H51 C51 49, 13 49, 13 43 Z" fill="#ffd400" stroke="#ffffff" stroke-width="1.8"/>
           </svg>`,
         bebidas: `
           <svg viewBox="0 0 64 56" class="w-11 h-10 shrink-0" fill="none">
-            <polygon points="18,16 42,16 38,50 22,50" fill="#B537F2" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M33 16 L41 5" stroke="#FFE600" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="44" cy="18" r="6" fill="#4DE800" stroke="#FFFFFF" stroke-width="1.8"/>
+            <polygon points="18,16 42,16 38,50 22,50" fill="#00e5ff" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M33 16 L41 5" stroke="#ffd400" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="44" cy="18" r="6" fill="#39ff14" stroke="#ffffff" stroke-width="1.8"/>
           </svg>`
       };
       return icons[art] || icons.parrilla;
@@ -631,7 +721,7 @@
     // ===================================================================
     let state = {
       currentMesa: null,
-      activePill: 'combos',
+      activeFilter: 'todas',
       searchQuery: '',
       adminTab: 'stats',
       logoTapCount: 0,
@@ -714,7 +804,7 @@
       const textEl = document.getElementById('mesa-banner-text');
       if (isValidMesa(state.currentMesa)) {
         banner.classList.remove('hidden');
-        textEl.innerHTML = `ESTÁS EN LA <span class="text-[#FFE600] font-black">MESA ${state.currentMesa}</span>`;
+        textEl.innerHTML = `ESTÁS EN LA <span class="text-[#ffd400] font-black">MESA ${state.currentMesa}</span> - PIDE AL MOZO`;
       } else {
         banner.classList.add('hidden');
       }
@@ -722,37 +812,39 @@
 
     function renderCategoryPills() {
       const container = document.getElementById('category-tabs');
-      container.innerHTML = MENU_SECTIONS.map(sec => {
-        const active = !state.searchQuery && state.activePill === sec.id;
-        return `<button onclick="scrollToSection('${sec.id}')"
-          style="${active ? `background-color:${sec.borderColor}; color:${sec.badgeText}; border-color:#FFFFFF;` : ''}"
-          class="px-3.5 py-1.5 rounded-full text-xs font-black tracking-wide whitespace-nowrap border transition ${
+      const allActive = state.activeFilter === 'todas';
+      let html = `
+        <button onclick="selectCategoryFilter('todas')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide whitespace-nowrap border transition ${
+            allActive
+              ? 'bg-[#ffd400] text-[#060609] border-white shadow-md scale-[1.03]'
+              : 'bg-[#12121a] text-neutral-200 border-white/20 hover:border-white/50'
+          }">Todas</button>
+      `;
+
+      html += MENU_SECTIONS.map(sec => {
+        const active = state.activeFilter === sec.id;
+        return `<button onclick="selectCategoryFilter('${sec.id}')"
+          style="${active ? `background-color:${sec.borderColor}; color:${sec.badgeText}; border-color:#ffffff;` : ''}"
+          class="px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide whitespace-nowrap border transition ${
             active
               ? 'shadow-md scale-[1.03]'
-              : 'bg-[#14141D] text-neutral-200 border-white/15 hover:border-white/40'
+              : 'bg-[#12121a] text-neutral-200 border-white/20 hover:border-white/50'
           }">${sec.pill}</button>`;
       }).join('');
+
+      container.innerHTML = html;
     }
 
-    function scrollToSection(secId) {
-      state.activePill = secId;
-      if (state.searchQuery) {
-        clearSearch();
-      } else {
-        renderCategoryPills();
-      }
-      const el = document.getElementById('sec-' + secId);
-      if (el) {
-        const offset = 104;
-        const top = el.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
+    function selectCategoryFilter(filterId) {
+      state.activeFilter = filterId;
+      renderCategoryPills();
+      renderSections();
     }
 
     function handleSearch(val) {
       state.searchQuery = val.trim().toLowerCase();
       document.getElementById('btn-clear-search').classList.toggle('hidden', !state.searchQuery);
-      renderCategoryPills();
       renderSections();
     }
 
@@ -760,8 +852,13 @@
       state.searchQuery = '';
       document.getElementById('menu-search').value = '';
       document.getElementById('btn-clear-search').classList.add('hidden');
-      renderCategoryPills();
       renderSections();
+    }
+
+    function resetFilterAndSearch() {
+      state.activeFilter = 'todas';
+      clearSearch();
+      renderCategoryPills();
     }
 
     function renderDishRow(item, sec) {
@@ -769,16 +866,16 @@
         <div class="flex items-start justify-between gap-3 py-2.5 border-b border-white/10 last:border-b-0">
           <div class="flex-1 min-w-0">
             <div class="flex items-baseline gap-1.5">
-              <span style="color:${sec.borderColor};" class="text-xs font-black shrink-0">•</span>
-              <h3 class="font-black text-sm sm:text-base text-[#FFE600] leading-snug tracking-wide">
+              <span style="color:${sec.borderColor};" class="text-xs font-black shrink-0">✦</span>
+              <h3 class="font-extrabold text-sm sm:text-base text-[#ffd400] leading-snug">
                 ${item.nombre}
               </h3>
             </div>
-            ${item.desc ? `<p class="text-xs text-neutral-300 leading-snug mt-0.5 pl-3.5">${item.desc}</p>` : ''}
+            ${item.desc ? `<p class="text-xs text-neutral-300 leading-snug mt-0.5 pl-4">${item.desc}</p>` : ''}
           </div>
           <div class="shrink-0 pt-0.5">
             <span style="background-color:${sec.badgeBg}; color:${sec.badgeText};"
-              class="inline-block font-black text-xs sm:text-sm px-2.5 py-1 rounded-md shadow-sm tracking-tight">
+              class="price-tag-sticker inline-block border border-white/75 font-black text-xs sm:text-sm px-2.5 py-1 rounded-lg tracking-tight">
               ${formatPrice(item.precio)}
             </span>
           </div>
@@ -791,10 +888,22 @@
       const emptyEl = document.getElementById('menu-empty');
       const q = state.searchQuery;
 
+      const visibleSections = state.activeFilter === 'todas'
+        ? MENU_SECTIONS
+        : MENU_SECTIONS.filter(s => s.id === state.activeFilter);
+
       let html = '';
       let totalMatches = 0;
 
-      MENU_SECTIONS.forEach(sec => {
+      visibleSections.forEach(sec => {
+        // Esquinas ornamentales chicha en SVG para cada tarjeta
+        const cornerSwirl = `
+          <svg viewBox="0 0 40 40" class="w-6 h-6 pointer-events-none opacity-85" fill="none">
+            <path d="M4 34 C4 14, 18 6, 34 6 C22 12, 16 20, 16 32" stroke="${sec.borderColor}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="28" cy="14" r="2.2" fill="#ffd400"/>
+          </svg>
+        `;
+
         if (sec.items) {
           const filtered = q
             ? sec.items.filter(i => `${i.nombre} ${i.desc} ${sec.title}`.toLowerCase().includes(q))
@@ -805,23 +914,28 @@
 
           html += `
             <section id="sec-${sec.id}"
-              style="border-color:${sec.borderColor}; box-shadow: 0 0 18px ${sec.borderColor}26;"
-              class="relative bg-[#0E0E14]/95 border-2 rounded-2xl pt-6 pb-4 px-4 sm:px-5">
+              style="border-color:${sec.borderColor}; box-shadow: 0 0 22px ${sec.borderColor}30;"
+              class="relative chicha-card-glass border-2 rounded-2xl pt-6 pb-4 px-4 sm:px-5">
 
               <!-- Título Sticker flotante sobre el borde superior -->
               <div class="absolute -top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
                 <div style="background-color:${sec.borderColor}; color:${sec.badgeText};"
-                  class="inline-block border-2 border-white rounded-full px-4 py-1 shadow-lg">
-                  <h2 class="font-chicha-title text-sm sm:text-base tracking-wider uppercase leading-none">
+                  class="inline-block border-2 border-white rounded-full px-4 py-1 shadow-lg transform -rotate-1">
+                  <h2 class="font-chicha-title text-sm sm:text-base uppercase leading-none">
                     ${sec.title}
                   </h2>
+                </div>
+                <div class="bg-[#060609]/90 rounded-full p-0.5 border border-white/15">
+                  ${cornerSwirl}
                 </div>
               </div>
 
               <!-- Encabezado interno con nota e ilustración SVG -->
               <div class="flex items-center justify-between gap-3 mb-2">
                 <div>
-                  ${sec.note ? `<p class="text-xs font-extrabold text-[#58E600]">✦ ${sec.note}</p>` : '<p class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Especialidad de la casa</p>'}
+                  ${sec.note
+                    ? `<p class="text-xs font-extrabold text-[#39ff14]">★ ${sec.note}</p>`
+                    : '<p class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Especialidad de la casa</p>'}
                 </div>
                 ${getCategorySVG(sec.art)}
               </div>
@@ -833,7 +947,6 @@
             </section>
           `;
         } else if (sec.groups) {
-          // Sección con subgrupos (Bebidas, Gaseosas y Cervezas)
           const filteredGroups = sec.groups.map(g => ({
             subtitle: g.subtitle,
             items: q
@@ -846,16 +959,19 @@
 
           html += `
             <section id="sec-${sec.id}"
-              style="border-color:${sec.borderColor}; box-shadow: 0 0 18px ${sec.borderColor}26;"
-              class="relative bg-[#0E0E14]/95 border-2 rounded-2xl pt-6 pb-4 px-4 sm:px-5">
+              style="border-color:${sec.borderColor}; box-shadow: 0 0 22px ${sec.borderColor}30;"
+              class="relative chicha-card-glass border-2 rounded-2xl pt-6 pb-4 px-4 sm:px-5">
 
               <!-- Título Sticker flotante -->
               <div class="absolute -top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
                 <div style="background-color:${sec.borderColor}; color:${sec.badgeText};"
-                  class="inline-block border-2 border-white rounded-full px-4 py-1 shadow-lg">
-                  <h2 class="font-chicha-title text-xs sm:text-sm tracking-wider uppercase leading-none">
+                  class="inline-block border-2 border-white rounded-full px-4 py-1 shadow-lg transform -rotate-1">
+                  <h2 class="font-chicha-title text-xs sm:text-sm uppercase leading-none">
                     ${sec.title}
                   </h2>
+                </div>
+                <div class="bg-[#060609]/90 rounded-full p-0.5 border border-white/15">
+                  ${cornerSwirl}
                 </div>
               </div>
 
@@ -866,8 +982,8 @@
 
               <div class="space-y-4">
                 ${filteredGroups.map(g => `
-                  <div class="bg-[#14141E] rounded-xl p-3 border border-white/10">
-                    <h3 class="text-xs font-black uppercase tracking-wider text-[#00D4FF] mb-1.5 flex items-center gap-1.5">
+                  <div class="bg-[#12121c]/90 rounded-xl p-3 border border-white/15">
+                    <h3 class="text-xs font-black uppercase tracking-wider text-[#00e5ff] mb-1.5 flex items-center gap-1.5">
                       <span>★</span><span>${g.subtitle}</span>
                     </h3>
                     <div>
@@ -943,13 +1059,13 @@
       const secQrs = document.getElementById('admin-tab-qrs');
 
       if (tab === 'stats') {
-        btnStats.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-[#FF007F] text-white shadow-xs transition';
+        btnStats.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-[#ff007f] text-white shadow-xs transition';
         btnQrs.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm text-neutral-600 hover:bg-neutral-100 transition';
         secStats.classList.remove('hidden');
         secQrs.classList.add('hidden');
         loadAndRenderStats();
       } else {
-        btnQrs.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-[#FF007F] text-white shadow-xs transition';
+        btnQrs.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-[#ff007f] text-white shadow-xs transition';
         btnStats.className = 'flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm text-neutral-600 hover:bg-neutral-100 transition';
         secQrs.classList.remove('hidden');
         secStats.classList.add('hidden');
@@ -986,7 +1102,7 @@
         }
       } else {
         banner.className = 'rounded-2xl p-3.5 border bg-amber-50 border-amber-300 text-amber-950 flex items-center justify-between gap-2';
-        banner.innerHTML = `<span class="text-xs sm:text-sm font-extrabold">🟡 Modo Local (Configura Supabase en el bloque CONFIG para ver todos los celulares)</span>`;
+        banner.innerHTML = `<span class="text-xs sm:text-sm font-extrabold">🟡 Modo Demo Local (Configura Supabase en el bloque CONFIG para ver todos los celulares)</span>`;
         scans = getLocalScans();
       }
 
@@ -1017,12 +1133,12 @@
             <td class="py-3 px-4 font-extrabold text-neutral-900">Mesa ${m}</td>
             <td class="py-3 px-4">
               <div class="w-full bg-neutral-100 rounded-full h-2.5 overflow-hidden">
-                <div class="bg-[#FF007F] h-2.5 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                <div class="bg-[#ff007f] h-2.5 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
               </div>
             </td>
             <td class="py-3 px-4 text-right">
               <span class="inline-block min-w-[3rem] text-center font-black px-3 py-1 rounded-full text-xs sm:text-sm ${
-                qty > 0 ? 'bg-[#070709] text-[#FFE600]' : 'bg-neutral-100 text-neutral-500'
+                qty > 0 ? 'bg-[#060609] text-[#ffd400]' : 'bg-neutral-100 text-neutral-500'
               }">${qty}</span>
             </td>
           </tr>
@@ -1059,7 +1175,7 @@
     }
 
     // ===================================================================
-    // 9. PANEL 2: GENERADOR DE LOS 13 CÓDIGOS QR (ESTÉTICA NEGRA/CHICHA)
+    // 9. PANEL 2: GENERADOR DE LOS 13 CÓDIGOS QR (ESTILO GRAFITI CHICHA)
     // ===================================================================
     function initQRBaseUrl() {
       const input = document.getElementById('base-url-input');
@@ -1081,24 +1197,24 @@
       for (let m = 1; m <= TOTAL_MESAS; m++) {
         const fullUrl = `${baseUrl}?mesa=${m}`;
         const card = document.createElement('div');
-        card.className = 'qr-print-card bg-[#070709] text-white rounded-2xl overflow-hidden shadow-md border-2 border-[#FF007F] flex flex-col justify-between';
+        card.className = 'qr-print-card bg-[#060609] text-white rounded-2xl overflow-hidden shadow-md border-2 border-[#ff007f] flex flex-col justify-between';
         card.innerHTML = `
-          <div class="bg-[#111118] text-center py-3 px-3 border-b-2 border-[#FF6B00]">
-            <p class="text-[11px] font-black tracking-widest text-[#FFE600] uppercase">MAMÁ CHINA · PARRILLAS &amp; BROASTER</p>
+          <div class="bg-[#111119] text-center py-3 px-3 border-b-2 border-[#ff5e00]">
+            <p class="text-[11px] font-black tracking-widest text-[#ffd400] uppercase">MAMÁ CHINA · PARRILLAS &amp; BROASTER</p>
             <h4 class="text-2xl font-black text-white tracking-tight mt-0.5">MESA ${m}</h4>
           </div>
 
           <div class="p-4 text-center flex-1 flex flex-col items-center justify-center">
-            <div id="qr-container-${m}" class="qr-box p-2.5 bg-white rounded-xl border-2 border-[#58E600] inline-block mb-3"></div>
-            <p class="text-xs font-black text-[#070709] uppercase tracking-wide bg-[#58E600] px-3.5 py-1 rounded-full">
+            <div id="qr-container-${m}" class="qr-box p-2.5 bg-white rounded-xl border-2 border-[#39ff14] inline-block mb-3"></div>
+            <p class="text-xs font-black text-[#060609] uppercase tracking-wide bg-[#39ff14] px-3.5 py-1 rounded-full">
               ESCANEA Y MIRA LA CARTA
             </p>
             <p class="text-[10px] text-neutral-400 mt-2 break-all px-2">${fullUrl}</p>
           </div>
 
-          <div class="bg-[#111118] border-t border-white/10 p-2.5 no-print">
+          <div class="bg-[#111119] border-t border-white/10 p-2.5 no-print">
             <button onclick="downloadQRCardPNG(${m})"
-              class="w-full bg-[#FF007F] hover:bg-pink-600 text-white text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
+              class="w-full bg-[#ff007f] hover:bg-pink-600 text-white text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
               ⬇ Descargar PNG
             </button>
           </div>
@@ -1111,7 +1227,7 @@
             text: fullUrl,
             width: 170,
             height: 170,
-            colorDark: '#070709',
+            colorDark: '#060609',
             colorLight: '#ffffff',
             correctLevel: QRCode.CorrectLevel.M
           });
@@ -1133,53 +1249,59 @@
       canvas.height = 760;
       const ctx = canvas.getContext('2d');
 
-      // Fondo negro cartel chicha
-      ctx.fillStyle = '#070709';
+      // Fondo negro asfalto + brillos neón estilo grafiti chicha
+      ctx.fillStyle = '#060609';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const glowPink = ctx.createRadialGradient(90, 120, 10, 90, 120, 260);
+      glowPink.addColorStop(0, 'rgba(255, 0, 127, 0.25)');
+      glowPink.addColorStop(1, 'rgba(6, 6, 9, 0)');
+      ctx.fillStyle = glowPink;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // Marco neón fucsia
-      ctx.strokeStyle = '#FF007F';
+      ctx.strokeStyle = '#ff007f';
       ctx.lineWidth = 14;
       ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
       // Cabecera
-      ctx.fillStyle = '#12121A';
+      ctx.fillStyle = '#111119';
       ctx.fillRect(17, 17, canvas.width - 34, 150);
 
-      ctx.fillStyle = '#FF6B00';
+      ctx.fillStyle = '#ff5e00';
       ctx.fillRect(17, 167, canvas.width - 34, 8);
 
-      ctx.fillStyle = '#FFE600';
-      ctx.font = '900 21px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#ffd400';
+      ctx.font = '900 20px Poppins, Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('MAMÁ CHINA · PARRILLAS & BROASTER', canvas.width / 2, 68);
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '900 62px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 62px Poppins, Arial, sans-serif';
       ctx.fillText(`MESA ${mesaNum}`, canvas.width / 2, 142);
 
       // Recuadro blanco para el QR
       const qrSize = 350;
       const qrX = (canvas.width - qrSize) / 2;
       const qrY = 210;
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(qrX - 16, qrY - 16, qrSize + 32, qrSize + 32);
-      ctx.strokeStyle = '#58E600';
+      ctx.strokeStyle = '#39ff14';
       ctx.lineWidth = 8;
       ctx.strokeRect(qrX - 16, qrY - 16, qrSize + 32, qrSize + 32);
 
       ctx.drawImage(source, qrX, qrY, qrSize, qrSize);
 
       // Cinta verde neón
-      ctx.fillStyle = '#58E600';
+      ctx.fillStyle = '#39ff14';
       ctx.fillRect(85, 612, 430, 56);
-      ctx.fillStyle = '#070709';
-      ctx.font = '900 24px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#060609';
+      ctx.font = '900 23px Poppins, Arial, sans-serif';
       ctx.fillText('ESCANEA Y MIRA LA CARTA', canvas.width / 2, 648);
 
       const urlText = `${getCleanBaseUrl()}?mesa=${mesaNum}`;
-      ctx.fillStyle = '#A3A3A3';
-      ctx.font = '600 15px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#a3a3a3';
+      ctx.font = '600 15px Poppins, Arial, sans-serif';
       ctx.fillText(urlText.slice(0, 58), canvas.width / 2, 708);
 
       const link = document.createElement('a');
